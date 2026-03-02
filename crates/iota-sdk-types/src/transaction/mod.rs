@@ -1121,7 +1121,7 @@ pub struct GenesisTransaction {
 /// ```text
 /// ptb = (vector input) (vector command)
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
@@ -1305,7 +1305,7 @@ impl SharedObjectReference {
 /// command-make-move-vector    = %x05 make-move-vector
 /// command-upgrade             = %x06 upgrade
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "schemars",
     derive(schemars::JsonSchema),
@@ -1355,6 +1355,136 @@ impl Command {
         MakeMoveVector,
         Upgrade,
     );
+
+    /// Returns `true` if the command uses an input argument at the given index.
+    pub fn is_input_arg_used(&self, input_arg: u16) -> bool {
+        match self {
+            Command::MoveCall(c) => c
+                .arguments
+                .iter()
+                .any(|a| matches!(a, Argument::Input(inp) if *inp == input_arg)),
+            Command::TransferObjects(t) => t
+                .objects
+                .iter()
+                .chain(std::iter::once(&t.address))
+                .any(|a| matches!(a, Argument::Input(inp) if *inp == input_arg)),
+            Command::SplitCoins(s) => s
+                .amounts
+                .iter()
+                .chain(std::iter::once(&s.coin))
+                .any(|a| matches!(a, Argument::Input(inp) if *inp == input_arg)),
+            Command::MergeCoins(m) => m
+                .coins_to_merge
+                .iter()
+                .chain(std::iter::once(&m.coin))
+                .any(|a| matches!(a, Argument::Input(inp) if *inp == input_arg)),
+            Command::MakeMoveVector(v) => v
+                .elements
+                .iter()
+                .any(|a| matches!(a, Argument::Input(inp) if *inp == input_arg)),
+            Command::Upgrade(u) => {
+                matches!(&u.ticket, Argument::Input(inp) if *inp == input_arg)
+            }
+            Command::Publish(_) => false,
+        }
+    }
+
+    /// If this is a `Publish` or `Upgrade` command, return the modules to
+    /// publish. Returns `None` for all other command types.
+    pub fn non_system_packages_to_be_published(&self) -> Option<&Vec<Vec<u8>>> {
+        match self {
+            Command::Upgrade(u) => Some(&u.modules),
+            Command::Publish(p) => Some(&p.modules),
+            _ => None,
+        }
+    }
+}
+
+fn write_sep<T: std::fmt::Display>(
+    f: &mut std::fmt::Formatter<'_>,
+    items: impl IntoIterator<Item = T>,
+    sep: &str,
+) -> std::fmt::Result {
+    let mut xs = items.into_iter();
+    let Some(x) = xs.next() else {
+        return Ok(());
+    };
+    write!(f, "{x}")?;
+    for x in xs {
+        write!(f, "{sep}{x}")?;
+    }
+    Ok(())
+}
+
+impl std::fmt::Display for MoveCall {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}::{}::{}", self.package, self.module, self.function)?;
+        if !self.type_arguments.is_empty() {
+            write!(f, "<")?;
+            write_sep(f, &self.type_arguments, ",")?;
+            write!(f, ">")?;
+        }
+        write!(f, "(")?;
+        write_sep(f, &self.arguments, ",")?;
+        write!(f, ")")
+    }
+}
+
+impl std::fmt::Display for Command {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Command::MoveCall(p) => write!(f, "MoveCall({p})"),
+            Command::MakeMoveVector(mv) => {
+                write!(f, "MakeMoveVec(")?;
+                if let Some(ty) = &mv.type_ {
+                    write!(f, "Some{ty}")?;
+                } else {
+                    write!(f, "None")?;
+                }
+                write!(f, ",[")?;
+                write_sep(f, &mv.elements, ",")?;
+                write!(f, "])")
+            }
+            Command::TransferObjects(t) => {
+                write!(f, "TransferObjects([")?;
+                write_sep(f, &t.objects, ",")?;
+                write!(f, "],{}", t.address)
+            }
+            Command::SplitCoins(s) => {
+                write!(f, "SplitCoins({}", s.coin)?;
+                write_sep(f, &s.amounts, ",")?;
+                write!(f, ")")
+            }
+            Command::MergeCoins(m) => {
+                write!(f, "MergeCoins({},", m.coin)?;
+                write_sep(f, &m.coins_to_merge, ",")?;
+                write!(f, ")")
+            }
+            Command::Publish(p) => {
+                write!(f, "Publish(_,")?;
+                write_sep(f, &p.dependencies, ",")?;
+                write!(f, ")")
+            }
+            Command::Upgrade(u) => {
+                write!(f, "Upgrade(_,")?;
+                write_sep(f, &u.dependencies, ",")?;
+                write!(f, ", {}", u.package)?;
+                write!(f, ", {}", u.ticket)?;
+                write!(f, ")")
+            }
+        }
+    }
+}
+
+impl std::fmt::Display for ProgrammableTransaction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        writeln!(f, "Inputs: {:?}", self.inputs)?;
+        writeln!(f, "Commands: [")?;
+        for c in &self.commands {
+            writeln!(f, "  {c},")?;
+        }
+        writeln!(f, "]")
+    }
 }
 
 /// Command to transfer ownership of a set of objects to an address
@@ -1366,7 +1496,7 @@ impl Command {
 /// ```text
 /// transfer-objects = (vector argument) argument
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
@@ -1387,7 +1517,7 @@ pub struct TransferObjects {
 /// ```text
 /// split-coins = argument (vector argument)
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
@@ -1408,7 +1538,7 @@ pub struct SplitCoins {
 /// ```text
 /// merge-coins = argument (vector argument)
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "serde",
     derive(serde::Serialize, serde::Deserialize),
@@ -1436,7 +1566,7 @@ pub struct MergeCoins {
 /// publish = (vector bytes)        ; the serialized move modules
 ///           (vector object-id)    ; the set of package dependencies
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
@@ -1463,7 +1593,7 @@ pub struct Publish {
 /// ```text
 /// make-move-vector = (option type-tag) (vector argument)
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
@@ -1491,7 +1621,7 @@ pub struct MakeMoveVector {
 ///           object-id             ; package-id of the package
 ///           argument              ; upgrade ticket
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
@@ -1626,7 +1756,7 @@ impl Argument {
 ///             (vector type-tag)   ; type arguments, if any
 ///             (vector argument)   ; input arguments
 /// ```
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "serde",
     derive(serde::Serialize, serde::Deserialize),
