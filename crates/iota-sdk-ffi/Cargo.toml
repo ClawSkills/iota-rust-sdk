@@ -14,6 +14,10 @@ path = "uniffi_bindgen.rs"
 name = "iota_sdk_ffi"
 crate-type = ["lib", "cdylib"]
 
+[features]
+default = ["zklogin"]
+zklogin = ["iota-sdk/zklogin"]
+
 [dependencies]
 async-trait = "0.1.89"
 base64ct = { workspace = true, features = ["alloc", "std"] }
@@ -29,7 +33,10 @@ serde_json.workspace = true
 # wasm-unstable-single-threaded relaxes Send+Sync checks on wasm32 targets only
 uniffi = { version = "0.29", features = ["cli", "tokio", "wasm-unstable-single-threaded", "scaffolding-ffi-buffer-fns"] }
 
-iota-sdk = { version = "3.0.0-alpha.1", path = "../iota-sdk" }
+iota-sdk = { version = "3.0.0-alpha.1", path = "../iota-sdk", default-features = false, features = [
+  "crypto", "ed25519", "secp256r1", "passkey", "secp256k1", "pem",
+  "bls12381", "bech32", "mnemonic", "graphql", "txn-builder", "types", "serde", "rand", "hash",
+] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 tokio = { workspace = true, features = ["time"] }

@@ -10,4 +10,5 @@ pub mod secp256k1;
 pub mod secp256r1;
 pub mod simple;
 pub mod validator;
+#[cfg(feature = "zklogin")]
 pub mod zklogin;
