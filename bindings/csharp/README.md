@@ -89,7 +89,7 @@ If you want to build the C# bindings from the Rust source:
 Install `uniffi-bindgen-cs` via:
 
 ```bash
-cargo install uniffi-bindgen-cs --git https://github.com/NordSecurity/uniffi-bindgen-cs --tag v0.10.0+v0.29.4
+cargo install uniffi-bindgen-cs --git https://github.com/chavic/uniffi-bindgen-cs --rev 31a0473e69b0412f237b6b5ce05ba7fdf031529b
 ```
 
 Verify by running `make --version`, `dotnet --version`, and `uniffi-bindgen-cs --version`.
