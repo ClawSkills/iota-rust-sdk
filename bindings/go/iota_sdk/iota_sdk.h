@@ -57,14 +57,14 @@ static void call_UniffiRustFutureContinuationCallback(
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_FREE
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_FREE
-typedef void (*UniffiForeignFutureFree)(uint64_t handle);
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_DROPPED_CALLBACK
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_DROPPED_CALLBACK
+typedef void (*UniffiForeignFutureDroppedCallback)(uint64_t handle);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
-static void call_UniffiForeignFutureFree(
-				UniffiForeignFutureFree cb, uint64_t handle)
+static void call_UniffiForeignFutureDroppedCallback(
+				UniffiForeignFutureDroppedCallback cb, uint64_t handle)
 {
 	return cb(handle);
 }
@@ -85,293 +85,285 @@ static void call_UniffiCallbackInterfaceFree(
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE
-typedef struct UniffiForeignFuture {
-    uint64_t handle;
-    UniffiForeignFutureFree free;
-} UniffiForeignFuture;
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_CLONE
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_CLONE
+typedef uint64_t (*UniffiCallbackInterfaceClone)(uint64_t handle);
+
+// Making function static works arround:
+// https://github.com/golang/go/issues/11263
+static uint64_t call_UniffiCallbackInterfaceClone(
+				UniffiCallbackInterfaceClone cb, uint64_t handle)
+{
+	return cb(handle);
+}
+
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U8
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U8
-typedef struct UniffiForeignFutureStructU8 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_DROPPED_CALLBACK_STRUCT
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_DROPPED_CALLBACK_STRUCT
+typedef struct UniffiForeignFutureDroppedCallbackStruct {
+    uint64_t handle;
+    UniffiForeignFutureDroppedCallback free;
+} UniffiForeignFutureDroppedCallbackStruct;
+
+#endif
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U8
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U8
+typedef struct UniffiForeignFutureResultU8 {
     uint8_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructU8;
+} UniffiForeignFutureResultU8;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U8
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U8
-typedef void (*UniffiForeignFutureCompleteU8)(uint64_t callback_data, UniffiForeignFutureStructU8 result);
+typedef void (*UniffiForeignFutureCompleteU8)(uint64_t callback_data, UniffiForeignFutureResultU8 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU8(
-				UniffiForeignFutureCompleteU8 cb, uint64_t callback_data, UniffiForeignFutureStructU8 result)
+				UniffiForeignFutureCompleteU8 cb, uint64_t callback_data, UniffiForeignFutureResultU8 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I8
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I8
-typedef struct UniffiForeignFutureStructI8 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I8
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I8
+typedef struct UniffiForeignFutureResultI8 {
     int8_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructI8;
+} UniffiForeignFutureResultI8;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I8
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I8
-typedef void (*UniffiForeignFutureCompleteI8)(uint64_t callback_data, UniffiForeignFutureStructI8 result);
+typedef void (*UniffiForeignFutureCompleteI8)(uint64_t callback_data, UniffiForeignFutureResultI8 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI8(
-				UniffiForeignFutureCompleteI8 cb, uint64_t callback_data, UniffiForeignFutureStructI8 result)
+				UniffiForeignFutureCompleteI8 cb, uint64_t callback_data, UniffiForeignFutureResultI8 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U16
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U16
-typedef struct UniffiForeignFutureStructU16 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U16
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U16
+typedef struct UniffiForeignFutureResultU16 {
     uint16_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructU16;
+} UniffiForeignFutureResultU16;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U16
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U16
-typedef void (*UniffiForeignFutureCompleteU16)(uint64_t callback_data, UniffiForeignFutureStructU16 result);
+typedef void (*UniffiForeignFutureCompleteU16)(uint64_t callback_data, UniffiForeignFutureResultU16 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU16(
-				UniffiForeignFutureCompleteU16 cb, uint64_t callback_data, UniffiForeignFutureStructU16 result)
+				UniffiForeignFutureCompleteU16 cb, uint64_t callback_data, UniffiForeignFutureResultU16 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I16
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I16
-typedef struct UniffiForeignFutureStructI16 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I16
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I16
+typedef struct UniffiForeignFutureResultI16 {
     int16_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructI16;
+} UniffiForeignFutureResultI16;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I16
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I16
-typedef void (*UniffiForeignFutureCompleteI16)(uint64_t callback_data, UniffiForeignFutureStructI16 result);
+typedef void (*UniffiForeignFutureCompleteI16)(uint64_t callback_data, UniffiForeignFutureResultI16 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI16(
-				UniffiForeignFutureCompleteI16 cb, uint64_t callback_data, UniffiForeignFutureStructI16 result)
+				UniffiForeignFutureCompleteI16 cb, uint64_t callback_data, UniffiForeignFutureResultI16 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U32
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U32
-typedef struct UniffiForeignFutureStructU32 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U32
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U32
+typedef struct UniffiForeignFutureResultU32 {
     uint32_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructU32;
+} UniffiForeignFutureResultU32;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U32
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U32
-typedef void (*UniffiForeignFutureCompleteU32)(uint64_t callback_data, UniffiForeignFutureStructU32 result);
+typedef void (*UniffiForeignFutureCompleteU32)(uint64_t callback_data, UniffiForeignFutureResultU32 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU32(
-				UniffiForeignFutureCompleteU32 cb, uint64_t callback_data, UniffiForeignFutureStructU32 result)
+				UniffiForeignFutureCompleteU32 cb, uint64_t callback_data, UniffiForeignFutureResultU32 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I32
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I32
-typedef struct UniffiForeignFutureStructI32 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I32
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I32
+typedef struct UniffiForeignFutureResultI32 {
     int32_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructI32;
+} UniffiForeignFutureResultI32;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I32
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I32
-typedef void (*UniffiForeignFutureCompleteI32)(uint64_t callback_data, UniffiForeignFutureStructI32 result);
+typedef void (*UniffiForeignFutureCompleteI32)(uint64_t callback_data, UniffiForeignFutureResultI32 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI32(
-				UniffiForeignFutureCompleteI32 cb, uint64_t callback_data, UniffiForeignFutureStructI32 result)
+				UniffiForeignFutureCompleteI32 cb, uint64_t callback_data, UniffiForeignFutureResultI32 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U64
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_U64
-typedef struct UniffiForeignFutureStructU64 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U64
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_U64
+typedef struct UniffiForeignFutureResultU64 {
     uint64_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructU64;
+} UniffiForeignFutureResultU64;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U64
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_U64
-typedef void (*UniffiForeignFutureCompleteU64)(uint64_t callback_data, UniffiForeignFutureStructU64 result);
+typedef void (*UniffiForeignFutureCompleteU64)(uint64_t callback_data, UniffiForeignFutureResultU64 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteU64(
-				UniffiForeignFutureCompleteU64 cb, uint64_t callback_data, UniffiForeignFutureStructU64 result)
+				UniffiForeignFutureCompleteU64 cb, uint64_t callback_data, UniffiForeignFutureResultU64 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I64
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_I64
-typedef struct UniffiForeignFutureStructI64 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I64
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_I64
+typedef struct UniffiForeignFutureResultI64 {
     int64_t returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructI64;
+} UniffiForeignFutureResultI64;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I64
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_I64
-typedef void (*UniffiForeignFutureCompleteI64)(uint64_t callback_data, UniffiForeignFutureStructI64 result);
+typedef void (*UniffiForeignFutureCompleteI64)(uint64_t callback_data, UniffiForeignFutureResultI64 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteI64(
-				UniffiForeignFutureCompleteI64 cb, uint64_t callback_data, UniffiForeignFutureStructI64 result)
+				UniffiForeignFutureCompleteI64 cb, uint64_t callback_data, UniffiForeignFutureResultI64 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_F32
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_F32
-typedef struct UniffiForeignFutureStructF32 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_F32
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_F32
+typedef struct UniffiForeignFutureResultF32 {
     float returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructF32;
+} UniffiForeignFutureResultF32;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_F32
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_F32
-typedef void (*UniffiForeignFutureCompleteF32)(uint64_t callback_data, UniffiForeignFutureStructF32 result);
+typedef void (*UniffiForeignFutureCompleteF32)(uint64_t callback_data, UniffiForeignFutureResultF32 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteF32(
-				UniffiForeignFutureCompleteF32 cb, uint64_t callback_data, UniffiForeignFutureStructF32 result)
+				UniffiForeignFutureCompleteF32 cb, uint64_t callback_data, UniffiForeignFutureResultF32 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_F64
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_F64
-typedef struct UniffiForeignFutureStructF64 {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_F64
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_F64
+typedef struct UniffiForeignFutureResultF64 {
     double returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructF64;
+} UniffiForeignFutureResultF64;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_F64
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_F64
-typedef void (*UniffiForeignFutureCompleteF64)(uint64_t callback_data, UniffiForeignFutureStructF64 result);
+typedef void (*UniffiForeignFutureCompleteF64)(uint64_t callback_data, UniffiForeignFutureResultF64 result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteF64(
-				UniffiForeignFutureCompleteF64 cb, uint64_t callback_data, UniffiForeignFutureStructF64 result)
+				UniffiForeignFutureCompleteF64 cb, uint64_t callback_data, UniffiForeignFutureResultF64 result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_POINTER
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_POINTER
-typedef struct UniffiForeignFutureStructPointer {
-    void* returnValue;
-    RustCallStatus callStatus;
-} UniffiForeignFutureStructPointer;
-
-#endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_POINTER
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_POINTER
-typedef void (*UniffiForeignFutureCompletePointer)(uint64_t callback_data, UniffiForeignFutureStructPointer result);
-
-// Making function static works arround:
-// https://github.com/golang/go/issues/11263
-static void call_UniffiForeignFutureCompletePointer(
-				UniffiForeignFutureCompletePointer cb, uint64_t callback_data, UniffiForeignFutureStructPointer result)
-{
-	return cb(callback_data, result);
-}
-
-
-#endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_RUST_BUFFER
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_RUST_BUFFER
-typedef struct UniffiForeignFutureStructRustBuffer {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_RUST_BUFFER
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_RUST_BUFFER
+typedef struct UniffiForeignFutureResultRustBuffer {
     RustBuffer returnValue;
     RustCallStatus callStatus;
-} UniffiForeignFutureStructRustBuffer;
+} UniffiForeignFutureResultRustBuffer;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_RUST_BUFFER
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_RUST_BUFFER
-typedef void (*UniffiForeignFutureCompleteRustBuffer)(uint64_t callback_data, UniffiForeignFutureStructRustBuffer result);
+typedef void (*UniffiForeignFutureCompleteRustBuffer)(uint64_t callback_data, UniffiForeignFutureResultRustBuffer result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteRustBuffer(
-				UniffiForeignFutureCompleteRustBuffer cb, uint64_t callback_data, UniffiForeignFutureStructRustBuffer result)
+				UniffiForeignFutureCompleteRustBuffer cb, uint64_t callback_data, UniffiForeignFutureResultRustBuffer result)
 {
 	return cb(callback_data, result);
 }
 
 
 #endif
-#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_VOID
-#define UNIFFI_FFIDEF_FOREIGN_FUTURE_STRUCT_VOID
-typedef struct UniffiForeignFutureStructVoid {
+#ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_VOID
+#define UNIFFI_FFIDEF_FOREIGN_FUTURE_RESULT_VOID
+typedef struct UniffiForeignFutureResultVoid {
     RustCallStatus callStatus;
-} UniffiForeignFutureStructVoid;
+} UniffiForeignFutureResultVoid;
 
 #endif
 #ifndef UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_VOID
 #define UNIFFI_FFIDEF_FOREIGN_FUTURE_COMPLETE_VOID
-typedef void (*UniffiForeignFutureCompleteVoid)(uint64_t callback_data, UniffiForeignFutureStructVoid result);
+typedef void (*UniffiForeignFutureCompleteVoid)(uint64_t callback_data, UniffiForeignFutureResultVoid result);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiForeignFutureCompleteVoid(
-				UniffiForeignFutureCompleteVoid cb, uint64_t callback_data, UniffiForeignFutureStructVoid result)
+				UniffiForeignFutureCompleteVoid cb, uint64_t callback_data, UniffiForeignFutureResultVoid result)
 {
 	return cb(callback_data, result);
 }
@@ -380,14 +372,14 @@ static void call_UniffiForeignFutureCompleteVoid(
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRANSACTION_SIGNER_FN_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRANSACTION_SIGNER_FN_METHOD0
-typedef void (*UniffiCallbackInterfaceTransactionSignerFnMethod0)(uint64_t uniffi_handle, void* transaction, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFuture* uniffi_out_return);
+typedef void (*UniffiCallbackInterfaceTransactionSignerFnMethod0)(uint64_t uniffi_handle, uint64_t transaction, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
 
 // Making function static works arround:
 // https://github.com/golang/go/issues/11263
 static void call_UniffiCallbackInterfaceTransactionSignerFnMethod0(
-				UniffiCallbackInterfaceTransactionSignerFnMethod0 cb, uint64_t uniffi_handle, void* transaction, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFuture* uniffi_out_return)
+				UniffiCallbackInterfaceTransactionSignerFnMethod0 cb, uint64_t uniffi_handle, uint64_t transaction, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback)
 {
-	return cb(uniffi_handle, transaction, uniffi_future_callback, uniffi_callback_data, uniffi_out_return);
+	return cb(uniffi_handle, transaction, uniffi_future_callback, uniffi_callback_data, uniffi_out_dropped_callback);
 }
 
 
@@ -395,6153 +387,6154 @@ static void call_UniffiCallbackInterfaceTransactionSignerFnMethod0(
 #ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRANSACTION_SIGNER_FN
 #define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRANSACTION_SIGNER_FN
 typedef struct UniffiVTableCallbackInterfaceTransactionSignerFn {
-    UniffiCallbackInterfaceTransactionSignerFnMethod0 sign;
     UniffiCallbackInterfaceFree uniffiFree;
+    UniffiCallbackInterfaceClone uniffiClone;
+    UniffiCallbackInterfaceTransactionSignerFnMethod0 sign;
 } UniffiVTableCallbackInterfaceTransactionSignerFn;
 
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_clone_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_address(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ADDRESS
-void uniffi_iota_sdk_ffi_fn_free_address(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_address(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_FRAMEWORK
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_FRAMEWORK
-void* uniffi_iota_sdk_ffi_fn_constructor_address_framework(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_framework(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_address_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_address_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_address_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_STD
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_STD
-void* uniffi_iota_sdk_ffi_fn_constructor_address_std(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_std(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_SYSTEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_SYSTEM
-void* uniffi_iota_sdk_ffi_fn_constructor_address_system(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_system(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_ZERO
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ADDRESS_ZERO
-void* uniffi_iota_sdk_ffi_fn_constructor_address_zero(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_address_zero(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_CANONICAL_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_CANONICAL_STRING
-RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_canonical_string(void* ptr, int8_t with_prefix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_canonical_string(uint64_t ptr, int8_t with_prefix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_HEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_hex(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_hex(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_SHORT_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_TO_SHORT_STRING
-RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_short_string(void* ptr, int8_t with_prefix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_address_to_short_string(uint64_t ptr, int8_t with_prefix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ADDRESS_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_address_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ARGUMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ARGUMENT
-void* uniffi_iota_sdk_ffi_fn_clone_argument(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_argument(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ARGUMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ARGUMENT
-void uniffi_iota_sdk_ffi_fn_free_argument(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_argument(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_GAS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_GAS
-void* uniffi_iota_sdk_ffi_fn_constructor_argument_new_gas(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_argument_new_gas(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_INPUT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_INPUT
-void* uniffi_iota_sdk_ffi_fn_constructor_argument_new_input(uint16_t input, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_argument_new_input(uint16_t input, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_NESTED_RESULT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_NESTED_RESULT
-void* uniffi_iota_sdk_ffi_fn_constructor_argument_new_nested_result(uint16_t command_index, uint16_t subresult_index, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_argument_new_nested_result(uint16_t command_index, uint16_t subresult_index, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_RESULT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ARGUMENT_NEW_RESULT
-void* uniffi_iota_sdk_ffi_fn_constructor_argument_new_result(uint16_t result, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_argument_new_result(uint16_t result, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_GET_NESTED_RESULT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_GET_NESTED_RESULT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_argument_get_nested_result(void* ptr, uint16_t ix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_argument_get_nested_result(uint64_t ptr, uint16_t ix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_argument_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_argument_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_argument_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_argument_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ARGUMENT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_argument_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_argument_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381PRIVATEKEY
-void* uniffi_iota_sdk_ffi_fn_clone_bls12381privatekey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_bls12381privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381PRIVATEKEY
-void uniffi_iota_sdk_ffi_fn_free_bls12381privatekey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_bls12381privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PRIVATEKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PRIVATEKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381privatekey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381privatekey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PRIVATEKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PRIVATEKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381privatekey_new(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381privatekey_new(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_SIGN_CHECKPOINT_SUMMARY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_SIGN_CHECKPOINT_SUMMARY
-void* uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_sign_checkpoint_summary(void* ptr, void* summary, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_sign_checkpoint_summary(uint64_t ptr, uint64_t summary, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_TRY_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_TRY_SIGN
-void* uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_try_sign(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_try_sign(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_VERIFYING_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PRIVATEKEY_VERIFYING_KEY
-void* uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_verifying_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381privatekey_verifying_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381PUBLICKEY
-void* uniffi_iota_sdk_ffi_fn_clone_bls12381publickey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_bls12381publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381PUBLICKEY
-void uniffi_iota_sdk_ffi_fn_free_bls12381publickey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_bls12381publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PUBLICKEY_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PUBLICKEY_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PUBLICKEY_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PUBLICKEY_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381publickey_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381publickey_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PUBLICKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381PUBLICKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381publickey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381publickey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381publickey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381publickey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_bls12381publickey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_bls12381publickey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_bls12381publickey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_bls12381publickey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381PUBLICKEY_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381publickey_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381publickey_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_bls12381signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_bls12381signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381SIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_bls12381signature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_bls12381signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381SIGNATURE_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381SIGNATURE_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381SIGNATURE_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381SIGNATURE_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381signature_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381signature_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381SIGNATURE_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381SIGNATURE_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381signature_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381signature_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381signature_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381signature_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_bls12381signature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_bls12381signature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_bls12381signature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_bls12381signature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381SIGNATURE_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381signature_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381signature_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BLS12381VERIFYINGKEY
-void* uniffi_iota_sdk_ffi_fn_clone_bls12381verifyingkey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_bls12381verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BLS12381VERIFYINGKEY
-void uniffi_iota_sdk_ffi_fn_free_bls12381verifyingkey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_bls12381verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381VERIFYINGKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BLS12381VERIFYINGKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_bls12381verifyingkey_new(void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bls12381verifyingkey_new(uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381VERIFYINGKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381VERIFYINGKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_bls12381verifyingkey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_bls12381verifyingkey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381VERIFYINGKEY_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381VERIFYINGKEY_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_bls12381verifyingkey_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_bls12381verifyingkey_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BLS12381VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381verifyingkey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bls12381verifyingkey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BN254FIELDELEMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_BN254FIELDELEMENT
-void* uniffi_iota_sdk_ffi_fn_clone_bn254fieldelement(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_bn254fieldelement(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BN254FIELDELEMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_BN254FIELDELEMENT
-void uniffi_iota_sdk_ffi_fn_free_bn254fieldelement(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_bn254fieldelement(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BN254FIELDELEMENT_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BN254FIELDELEMENT_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_bn254fieldelement_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bn254fieldelement_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BN254FIELDELEMENT_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BN254FIELDELEMENT_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_bn254fieldelement_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bn254fieldelement_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BN254FIELDELEMENT_FROM_STR_RADIX_10
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_BN254FIELDELEMENT_FROM_STR_RADIX_10
-void* uniffi_iota_sdk_ffi_fn_constructor_bn254fieldelement_from_str_radix_10(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_bn254fieldelement_from_str_radix_10(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_PADDED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_PADDED
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_padded(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_padded(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNPADDED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNPADDED
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_unpadded(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_unpadded(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_BN254FIELDELEMENT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_bn254fieldelement_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CANCELLEDTRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CANCELLEDTRANSACTION
-void* uniffi_iota_sdk_ffi_fn_clone_cancelledtransaction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_cancelledtransaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CANCELLEDTRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CANCELLEDTRANSACTION
-void uniffi_iota_sdk_ffi_fn_free_cancelledtransaction(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_cancelledtransaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CANCELLEDTRANSACTION_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CANCELLEDTRANSACTION_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_cancelledtransaction_new(void* digest, RustBuffer version_assignments, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_cancelledtransaction_new(uint64_t digest, RustBuffer version_assignments, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_VERSION_ASSIGNMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_VERSION_ASSIGNMENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_version_assignments(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_version_assignments(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CANCELLEDTRANSACTION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_cancelledtransaction_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCH
-void* uniffi_iota_sdk_ffi_fn_clone_changeepoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_changeepoch(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCH
-void uniffi_iota_sdk_ffi_fn_free_changeepoch(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_changeepoch(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCH_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCH_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_changeepoch_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_changeepoch_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_COMPUTATION_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_COMPUTATION_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_computation_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_computation_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_EPOCH_START_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_EPOCH_START_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_epoch_start_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_epoch_start_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_NON_REFUNDABLE_STORAGE_FEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_NON_REFUNDABLE_STORAGE_FEE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_non_refundable_storage_fee(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_non_refundable_storage_fee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_PROTOCOL_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_PROTOCOL_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_protocol_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_protocol_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_STORAGE_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_STORAGE_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_storage_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_storage_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_STORAGE_REBATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_STORAGE_REBATE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_storage_rebate(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepoch_storage_rebate(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_SYSTEM_PACKAGES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_SYSTEM_PACKAGES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepoch_system_packages(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepoch_system_packages(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepoch_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepoch_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepoch_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepoch_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCH_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepoch_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepoch_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCHV2
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCHV2
-void* uniffi_iota_sdk_ffi_fn_clone_changeepochv2(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_changeepochv2(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCHV2
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCHV2
-void uniffi_iota_sdk_ffi_fn_free_changeepochv2(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_changeepochv2(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCHV2_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCHV2_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_changeepochv2_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t computation_charge_burned, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_changeepochv2_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t computation_charge_burned, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_COMPUTATION_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_COMPUTATION_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_computation_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_computation_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_COMPUTATION_CHARGE_BURNED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_COMPUTATION_CHARGE_BURNED
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_computation_charge_burned(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_computation_charge_burned(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_EPOCH_START_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_EPOCH_START_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_epoch_start_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_epoch_start_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_NON_REFUNDABLE_STORAGE_FEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_NON_REFUNDABLE_STORAGE_FEE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_non_refundable_storage_fee(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_non_refundable_storage_fee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_PROTOCOL_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_PROTOCOL_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_protocol_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_protocol_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_STORAGE_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_STORAGE_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_storage_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_storage_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_STORAGE_REBATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_STORAGE_REBATE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_storage_rebate(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_storage_rebate(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_SYSTEM_PACKAGES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_SYSTEM_PACKAGES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv2_system_packages(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv2_system_packages(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv2_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv2_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV2_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv2_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCHV3
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCHV3
-void* uniffi_iota_sdk_ffi_fn_clone_changeepochv3(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_changeepochv3(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCHV3
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCHV3
-void uniffi_iota_sdk_ffi_fn_free_changeepochv3(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_changeepochv3(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCHV3_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCHV3_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_changeepochv3_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t computation_charge_burned, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustBuffer eligible_active_validators, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_changeepochv3_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t computation_charge_burned, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustBuffer eligible_active_validators, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_COMPUTATION_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_COMPUTATION_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_computation_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_computation_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_COMPUTATION_CHARGE_BURNED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_COMPUTATION_CHARGE_BURNED
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_computation_charge_burned(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_computation_charge_burned(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_ELIGIBLE_ACTIVE_VALIDATORS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_ELIGIBLE_ACTIVE_VALIDATORS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv3_eligible_active_validators(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv3_eligible_active_validators(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_EPOCH_START_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_EPOCH_START_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_epoch_start_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_epoch_start_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_NON_REFUNDABLE_STORAGE_FEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_NON_REFUNDABLE_STORAGE_FEE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_non_refundable_storage_fee(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_non_refundable_storage_fee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_PROTOCOL_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_PROTOCOL_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_protocol_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_protocol_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_STORAGE_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_STORAGE_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_storage_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_storage_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_STORAGE_REBATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_STORAGE_REBATE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_storage_rebate(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_storage_rebate(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_SYSTEM_PACKAGES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_SYSTEM_PACKAGES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv3_system_packages(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv3_system_packages(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv3_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv3_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV3_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv3_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCHV4
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHANGEEPOCHV4
-void* uniffi_iota_sdk_ffi_fn_clone_changeepochv4(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_changeepochv4(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCHV4
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHANGEEPOCHV4
-void uniffi_iota_sdk_ffi_fn_free_changeepochv4(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_changeepochv4(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCHV4_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHANGEEPOCHV4_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_changeepochv4_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t computation_charge_burned, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustBuffer eligible_active_validators, RustBuffer scores, int8_t adjust_rewards_by_score, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_changeepochv4_new(uint64_t epoch, uint64_t protocol_version, uint64_t storage_charge, uint64_t computation_charge, uint64_t computation_charge_burned, uint64_t storage_rebate, uint64_t non_refundable_storage_fee, uint64_t epoch_start_timestamp_ms, RustBuffer system_packages, RustBuffer eligible_active_validators, RustBuffer scores, int8_t adjust_rewards_by_score, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_ADJUST_REWARDS_BY_SCORE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_ADJUST_REWARDS_BY_SCORE
-int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_adjust_rewards_by_score(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_adjust_rewards_by_score(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_COMPUTATION_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_COMPUTATION_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_computation_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_computation_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_COMPUTATION_CHARGE_BURNED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_COMPUTATION_CHARGE_BURNED
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_computation_charge_burned(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_computation_charge_burned(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_ELIGIBLE_ACTIVE_VALIDATORS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_ELIGIBLE_ACTIVE_VALIDATORS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv4_eligible_active_validators(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv4_eligible_active_validators(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_EPOCH_START_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_EPOCH_START_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_epoch_start_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_epoch_start_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_NON_REFUNDABLE_STORAGE_FEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_NON_REFUNDABLE_STORAGE_FEE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_non_refundable_storage_fee(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_non_refundable_storage_fee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_PROTOCOL_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_PROTOCOL_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_protocol_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_protocol_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_SCORES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_SCORES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv4_scores(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv4_scores(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_STORAGE_CHARGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_STORAGE_CHARGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_storage_charge(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_storage_charge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_STORAGE_REBATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_STORAGE_REBATE
-uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_storage_rebate(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_changeepochv4_storage_rebate(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_SYSTEM_PACKAGES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHANGEEPOCHV4_SYSTEM_PACKAGES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv4_system_packages(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_changeepochv4_system_packages(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTCOMMITMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTCOMMITMENT
-void* uniffi_iota_sdk_ffi_fn_clone_checkpointcommitment(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_checkpointcommitment(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTCOMMITMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTCOMMITMENT
-void uniffi_iota_sdk_ffi_fn_free_checkpointcommitment(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_checkpointcommitment(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCOMMITMENT_AS_ECMH_LIVE_OBJECT_SET_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCOMMITMENT_AS_ECMH_LIVE_OBJECT_SET_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_checkpointcommitment_as_ecmh_live_object_set_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointcommitment_as_ecmh_live_object_set_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCOMMITMENT_IS_ECMH_LIVE_OBJECT_SET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCOMMITMENT_IS_ECMH_LIVE_OBJECT_SET
-int8_t uniffi_iota_sdk_ffi_fn_method_checkpointcommitment_is_ecmh_live_object_set(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_checkpointcommitment_is_ecmh_live_object_set(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTCONTENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTCONTENTS
-void* uniffi_iota_sdk_ffi_fn_clone_checkpointcontents(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_checkpointcontents(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTCONTENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTCONTENTS
-void uniffi_iota_sdk_ffi_fn_free_checkpointcontents(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_checkpointcontents(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHECKPOINTCONTENTS_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHECKPOINTCONTENTS_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_checkpointcontents_new(RustBuffer transaction_info, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_checkpointcontents_new(RustBuffer transaction_info, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCONTENTS_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCONTENTS_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_checkpointcontents_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointcontents_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCONTENTS_TRANSACTION_INFO
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTCONTENTS_TRANSACTION_INFO
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointcontents_transaction_info(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointcontents_transaction_info(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTSUMMARY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTSUMMARY
-void* uniffi_iota_sdk_ffi_fn_clone_checkpointsummary(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_checkpointsummary(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTSUMMARY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTSUMMARY
-void uniffi_iota_sdk_ffi_fn_free_checkpointsummary(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_checkpointsummary(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHECKPOINTSUMMARY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHECKPOINTSUMMARY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_checkpointsummary_new(uint64_t epoch, uint64_t sequence_number, uint64_t network_total_transactions, void* content_digest, RustBuffer previous_digest, RustBuffer epoch_rolling_gas_cost_summary, uint64_t timestamp_ms, RustBuffer checkpoint_commitments, RustBuffer end_of_epoch_data, RustBuffer version_specific_data, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_checkpointsummary_new(uint64_t epoch, uint64_t sequence_number, uint64_t network_total_transactions, uint64_t content_digest, RustBuffer previous_digest, RustBuffer epoch_rolling_gas_cost_summary, uint64_t timestamp_ms, RustBuffer checkpoint_commitments, RustBuffer end_of_epoch_data, RustBuffer version_specific_data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_CHECKPOINT_COMMITMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_CHECKPOINT_COMMITMENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_checkpoint_commitments(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_checkpoint_commitments(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_CONTENT_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_CONTENT_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_checkpointsummary_content_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_content_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_checkpointsummary_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_END_OF_EPOCH_DATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_END_OF_EPOCH_DATA
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_end_of_epoch_data(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_end_of_epoch_data(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_EPOCH_ROLLING_GAS_COST_SUMMARY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_EPOCH_ROLLING_GAS_COST_SUMMARY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_epoch_rolling_gas_cost_summary(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_epoch_rolling_gas_cost_summary(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_NETWORK_TOTAL_TRANSACTIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_NETWORK_TOTAL_TRANSACTIONS
-uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_network_total_transactions(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_network_total_transactions(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_PREVIOUS_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_PREVIOUS_DIGEST
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_previous_digest(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_previous_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_SEQUENCE_NUMBER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_SEQUENCE_NUMBER
-uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_sequence_number(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_sequence_number(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_SIGNING_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_SIGNING_MESSAGE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_signing_message(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_signing_message(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_SIGNING_MESSAGE_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_SIGNING_MESSAGE_HEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_signing_message_hex(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_signing_message_hex(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointsummary_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_VERSION_SPECIFIC_DATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTSUMMARY_VERSION_SPECIFIC_DATA
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_version_specific_data(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointsummary_version_specific_data(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTTRANSACTIONINFO
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CHECKPOINTTRANSACTIONINFO
-void* uniffi_iota_sdk_ffi_fn_clone_checkpointtransactioninfo(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_checkpointtransactioninfo(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTTRANSACTIONINFO
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CHECKPOINTTRANSACTIONINFO
-void uniffi_iota_sdk_ffi_fn_free_checkpointtransactioninfo(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_checkpointtransactioninfo(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHECKPOINTTRANSACTIONINFO_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CHECKPOINTTRANSACTIONINFO_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_checkpointtransactioninfo_new(void* transaction, void* effects, RustBuffer signatures, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_checkpointtransactioninfo_new(uint64_t transaction, uint64_t effects, RustBuffer signatures, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTTRANSACTIONINFO_EFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTTRANSACTIONINFO_EFFECTS
-void* uniffi_iota_sdk_ffi_fn_method_checkpointtransactioninfo_effects(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointtransactioninfo_effects(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTTRANSACTIONINFO_SIGNATURES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTTRANSACTIONINFO_SIGNATURES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointtransactioninfo_signatures(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_checkpointtransactioninfo_signatures(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTTRANSACTIONINFO_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CHECKPOINTTRANSACTIONINFO_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_method_checkpointtransactioninfo_transaction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_checkpointtransactioninfo_transaction(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CIRCOMG1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CIRCOMG1
-void* uniffi_iota_sdk_ffi_fn_clone_circomg1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_circomg1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CIRCOMG1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CIRCOMG1
-void uniffi_iota_sdk_ffi_fn_free_circomg1(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_circomg1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CIRCOMG1_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CIRCOMG1_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_circomg1_new(void* el_0, void* el_1, void* el_2, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_circomg1_new(uint64_t el_0, uint64_t el_1, uint64_t el_2, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG1_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG1_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_circomg1_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_circomg1_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG1_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG1_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_circomg1_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_circomg1_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG1_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG1_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_circomg1_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_circomg1_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CIRCOMG2
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CIRCOMG2
-void* uniffi_iota_sdk_ffi_fn_clone_circomg2(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_circomg2(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CIRCOMG2
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CIRCOMG2
-void uniffi_iota_sdk_ffi_fn_free_circomg2(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_circomg2(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CIRCOMG2_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CIRCOMG2_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_circomg2_new(void* el_0_0, void* el_0_1, void* el_1_0, void* el_1_1, void* el_2_0, void* el_2_1, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_circomg2_new(uint64_t el_0_0, uint64_t el_0_1, uint64_t el_1_0, uint64_t el_1_1, uint64_t el_2_0, uint64_t el_2_1, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG2_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG2_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_circomg2_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_circomg2_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG2_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG2_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_circomg2_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_circomg2_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG2_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CIRCOMG2_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_circomg2_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_circomg2_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CLIENTTRANSACTIONBUILDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CLIENTTRANSACTIONBUILDER
-void* uniffi_iota_sdk_ffi_fn_clone_clienttransactionbuilder(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_clienttransactionbuilder(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CLIENTTRANSACTIONBUILDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CLIENTTRANSACTIONBUILDER
-void uniffi_iota_sdk_ffi_fn_free_clienttransactionbuilder(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_clienttransactionbuilder(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_DRY_RUN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_DRY_RUN
-uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_dry_run(void* ptr, int8_t skip_checks
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_dry_run(uint64_t ptr, int8_t skip_checks
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_EXECUTE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_EXECUTE
-uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_execute(void* ptr, void* signer, RustBuffer wait_for
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_execute(uint64_t ptr, uint64_t signer, RustBuffer wait_for
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_EXECUTE_WITH_SPONSOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_EXECUTE_WITH_SPONSOR
-uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_execute_with_sponsor(void* ptr, void* signer, void* sponsor_signer, RustBuffer wait_for
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_execute_with_sponsor(uint64_t ptr, uint64_t signer, uint64_t sponsor_signer, RustBuffer wait_for
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_EXPIRATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_EXPIRATION
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_expiration(void* ptr, uint64_t epoch, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_expiration(uint64_t ptr, uint64_t epoch, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_FINISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_FINISH
-uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_finish(void* ptr
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_finish(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas(void* ptr, RustBuffer object_ids, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas(uint64_t ptr, RustBuffer object_ids, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS_BUDGET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS_BUDGET
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas_budget(void* ptr, uint64_t budget, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas_budget(uint64_t ptr, uint64_t budget, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS_PRICE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS_PRICE
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas_price(void* ptr, uint64_t price, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas_price(uint64_t ptr, uint64_t price, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS_STATION_SPONSOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_GAS_STATION_SPONSOR
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas_station_sponsor(void* ptr, RustBuffer url, RustBuffer duration, RustBuffer headers, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_gas_station_sponsor(uint64_t ptr, RustBuffer url, RustBuffer duration, RustBuffer headers, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_MAKE_MOVE_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_MAKE_MOVE_VEC
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_make_move_vec(void* ptr, RustBuffer elements, void* type_tag, RustBuffer name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_make_move_vec(uint64_t ptr, RustBuffer elements, uint64_t type_tag, RustBuffer name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_MERGE_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_MERGE_COINS
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_merge_coins(void* ptr, void* primary_coin, RustBuffer consumed_coins, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_merge_coins(uint64_t ptr, uint64_t primary_coin, RustBuffer consumed_coins, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_MOVE_CALL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_MOVE_CALL
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_move_call(void* ptr, void* package, void* module, void* function, RustBuffer arguments, RustBuffer type_args, RustBuffer names, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_move_call(uint64_t ptr, uint64_t package, uint64_t module, uint64_t function, RustBuffer arguments, RustBuffer type_args, RustBuffer names, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_PUBLISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_PUBLISH
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_publish(void* ptr, void* package_data, RustBuffer upgrade_cap_name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_publish(uint64_t ptr, uint64_t package_data, RustBuffer upgrade_cap_name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SEND_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SEND_COINS
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_send_coins(void* ptr, RustBuffer coins, void* recipient, RustBuffer amount, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_send_coins(uint64_t ptr, RustBuffer coins, uint64_t recipient, RustBuffer amount, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SEND_IOTA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SEND_IOTA
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_send_iota(void* ptr, void* recipient, void* amount, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_send_iota(uint64_t ptr, uint64_t recipient, uint64_t amount, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SET_SENDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SET_SENDER
-void uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_set_sender(void* ptr, void* sender, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_set_sender(uint64_t ptr, uint64_t sender, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SPLIT_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SPLIT_COINS
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_split_coins(void* ptr, void* coin, RustBuffer amounts, RustBuffer names, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_split_coins(uint64_t ptr, uint64_t coin, RustBuffer amounts, RustBuffer names, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SPONSOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_SPONSOR
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_sponsor(void* ptr, void* sponsor, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_sponsor(uint64_t ptr, uint64_t sponsor, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_STAKE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_STAKE
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_stake(void* ptr, void* stake, void* validator_address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_stake(uint64_t ptr, uint64_t stake, uint64_t validator_address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_TRANSFER_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_TRANSFER_OBJECTS
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_transfer_objects(void* ptr, void* recipient, RustBuffer objects, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_transfer_objects(uint64_t ptr, uint64_t recipient, RustBuffer objects, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_UNSTAKE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_UNSTAKE
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_unstake(void* ptr, void* staked_iota, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_unstake(uint64_t ptr, uint64_t staked_iota, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_UPGRADE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CLIENTTRANSACTIONBUILDER_UPGRADE
-void* uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_upgrade(void* ptr, void* package_id, void* package_data, void* upgrade_ticket, RustBuffer name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_clienttransactionbuilder_upgrade(uint64_t ptr, uint64_t package_id, uint64_t package_data, uint64_t upgrade_ticket, RustBuffer name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_COIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_COIN
-void* uniffi_iota_sdk_ffi_fn_clone_coin(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_coin(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_COIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_COIN
-void uniffi_iota_sdk_ffi_fn_free_coin(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_coin(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COIN_TRY_FROM_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COIN_TRY_FROM_OBJECT
-void* uniffi_iota_sdk_ffi_fn_constructor_coin_try_from_object(void* object, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_coin_try_from_object(uint64_t object, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_BALANCE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_BALANCE
-uint64_t uniffi_iota_sdk_ffi_fn_method_coin_balance(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_coin_balance(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_COIN_TYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_COIN_TYPE
-void* uniffi_iota_sdk_ffi_fn_method_coin_coin_type(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_coin_coin_type(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_ID
-void* uniffi_iota_sdk_ffi_fn_method_coin_id(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_coin_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COIN_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_coin_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_coin_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_COMMAND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_COMMAND
-void* uniffi_iota_sdk_ffi_fn_clone_command(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_command(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_COMMAND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_COMMAND
-void uniffi_iota_sdk_ffi_fn_free_command(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_command(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_MAKE_MOVE_VECTOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_MAKE_MOVE_VECTOR
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_make_move_vector(void* make_move_vector, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_make_move_vector(uint64_t make_move_vector, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_MERGE_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_MERGE_COINS
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_merge_coins(void* merge_coins, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_merge_coins(uint64_t merge_coins, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_MOVE_CALL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_MOVE_CALL
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_move_call(void* move_call, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_move_call(uint64_t move_call, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_PUBLISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_PUBLISH
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_publish(void* publish, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_publish(uint64_t publish, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_SPLIT_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_SPLIT_COINS
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_split_coins(void* split_coins, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_split_coins(uint64_t split_coins, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_TRANSFER_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_TRANSFER_OBJECTS
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_transfer_objects(void* transfer_objects, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_transfer_objects(uint64_t transfer_objects, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_UPGRADE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_COMMAND_NEW_UPGRADE
-void* uniffi_iota_sdk_ffi_fn_constructor_command_new_upgrade(void* upgrade, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_command_new_upgrade(uint64_t upgrade, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COMMAND_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COMMAND_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_command_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_command_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COMMAND_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COMMAND_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_command_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_command_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COMMAND_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_COMMAND_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_command_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_command_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CONSENSUSCOMMITPROLOGUEV1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CONSENSUSCOMMITPROLOGUEV1
-void* uniffi_iota_sdk_ffi_fn_clone_consensuscommitprologuev1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_consensuscommitprologuev1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CONSENSUSCOMMITPROLOGUEV1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CONSENSUSCOMMITPROLOGUEV1
-void uniffi_iota_sdk_ffi_fn_free_consensuscommitprologuev1(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_consensuscommitprologuev1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CONSENSUSCOMMITPROLOGUEV1_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CONSENSUSCOMMITPROLOGUEV1_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_consensuscommitprologuev1_new(uint64_t epoch, uint64_t round, RustBuffer sub_dag_index, uint64_t commit_timestamp_ms, void* consensus_commit_digest, void* consensus_determined_version_assignments, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_consensuscommitprologuev1_new(uint64_t epoch, uint64_t round, RustBuffer sub_dag_index, uint64_t commit_timestamp_ms, uint64_t consensus_commit_digest, uint64_t consensus_determined_version_assignments, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_COMMIT_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_COMMIT_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_commit_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_commit_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_CONSENSUS_COMMIT_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_CONSENSUS_COMMIT_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_consensus_commit_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_consensus_commit_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS
-void* uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_consensus_determined_version_assignments(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_consensus_determined_version_assignments(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_ROUND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_ROUND
-uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_round(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_round(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_SUB_DAG_INDEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_SUB_DAG_INDEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_sub_dag_index(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_sub_dag_index(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSCOMMITPROLOGUEV1_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_consensuscommitprologuev1_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CONSENSUSDETERMINEDVERSIONASSIGNMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_CONSENSUSDETERMINEDVERSIONASSIGNMENTS
-void* uniffi_iota_sdk_ffi_fn_clone_consensusdeterminedversionassignments(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_consensusdeterminedversionassignments(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CONSENSUSDETERMINEDVERSIONASSIGNMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_CONSENSUSDETERMINEDVERSIONASSIGNMENTS
-void uniffi_iota_sdk_ffi_fn_free_consensusdeterminedversionassignments(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_consensusdeterminedversionassignments(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_NEW_CANCELLED_TRANSACTIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_NEW_CANCELLED_TRANSACTIONS
-void* uniffi_iota_sdk_ffi_fn_constructor_consensusdeterminedversionassignments_new_cancelled_transactions(RustBuffer cancelled_transactions, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_consensusdeterminedversionassignments_new_cancelled_transactions(RustBuffer cancelled_transactions, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_AS_CANCELLED_TRANSACTIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_AS_CANCELLED_TRANSACTIONS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_as_cancelled_transactions(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_as_cancelled_transactions(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_IS_CANCELLED_TRANSACTIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_IS_CANCELLED_TRANSACTIONS
-int8_t uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_is_cancelled_transactions(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_is_cancelled_transactions(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_CONSENSUSDETERMINEDVERSIONASSIGNMENTS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_consensusdeterminedversionassignments_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_DIGEST
-void* uniffi_iota_sdk_ffi_fn_clone_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_digest(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_DIGEST
-void uniffi_iota_sdk_ffi_fn_free_digest(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_digest(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_DIGEST_FROM_BASE58
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_DIGEST_FROM_BASE58
-void* uniffi_iota_sdk_ffi_fn_constructor_digest_from_base58(RustBuffer base58, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_digest_from_base58(RustBuffer base58, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_DIGEST_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_DIGEST_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_digest_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_digest_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_DIGEST_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_DIGEST_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_digest_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_digest_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_NEXT_LEXICOGRAPHICAL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_NEXT_LEXICOGRAPHICAL
-void* uniffi_iota_sdk_ffi_fn_method_digest_next_lexicographical(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_digest_next_lexicographical(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_TO_BASE58
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_TO_BASE58
-RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_to_base58(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_to_base58(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_DIGEST_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_digest_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519PRIVATEKEY
-void* uniffi_iota_sdk_ffi_fn_clone_ed25519privatekey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_ed25519privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519PRIVATEKEY
-void uniffi_iota_sdk_ffi_fn_free_ed25519privatekey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_ed25519privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_BECH32
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_bech32(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_bech32(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_MNEMONIC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_MNEMONIC
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_mnemonic(RustBuffer phrase, uint64_t account_index, RustBuffer password, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_mnemonic(RustBuffer phrase, uint64_t account_index, RustBuffer password, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_MNEMONIC_WITH_PATH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_MNEMONIC_WITH_PATH
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_mnemonic_with_path(RustBuffer phrase, RustBuffer path, RustBuffer password, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_mnemonic_with_path(RustBuffer phrase, RustBuffer path, RustBuffer password, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PRIVATEKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_new(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519privatekey_new(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_SIGN_PERSONAL_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_SIGN_PERSONAL_MESSAGE
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_sign_personal_message(void* ptr, void* message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_sign_personal_message(uint64_t ptr, uint64_t message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_SIGN_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_SIGN_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_sign_transaction(void* ptr, void* transaction, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_sign_transaction(uint64_t ptr, uint64_t transaction, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_BECH32
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_bech32(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_bech32(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TRY_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TRY_SIGN
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_try_sign(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_try_sign(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TRY_SIGN_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TRY_SIGN_SIMPLE
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_try_sign_simple(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_try_sign_simple(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TRY_SIGN_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_TRY_SIGN_USER
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_try_sign_user(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_try_sign_user(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_VERIFYING_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_VERIFYING_KEY
-void* uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_verifying_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_verifying_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PRIVATEKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519privatekey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519PUBLICKEY
-void* uniffi_iota_sdk_ffi_fn_clone_ed25519publickey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_ed25519publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519PUBLICKEY
-void uniffi_iota_sdk_ffi_fn_free_ed25519publickey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_ed25519publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PUBLICKEY_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PUBLICKEY_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PUBLICKEY_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PUBLICKEY_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519publickey_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519publickey_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PUBLICKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519PUBLICKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519publickey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519publickey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_DERIVE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_DERIVE_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_ed25519publickey_derive_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_derive_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519publickey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519publickey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519publickey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519publickey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_TO_FLAGGED_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_TO_FLAGGED_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519publickey_to_flagged_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519publickey_to_flagged_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519PUBLICKEY_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519publickey_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_ed25519signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_ed25519signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519SIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_ed25519signature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_ed25519signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519SIGNATURE_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519SIGNATURE_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519SIGNATURE_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519SIGNATURE_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519signature_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519signature_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519SIGNATURE_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519SIGNATURE_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519signature_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519signature_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519signature_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519signature_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519signature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519signature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519signature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519signature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519SIGNATURE_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519signature_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519signature_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519VERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_ed25519verifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_ed25519verifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519VERIFIER
-void uniffi_iota_sdk_ffi_fn_free_ed25519verifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_ed25519verifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519verifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519verifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFIER_VERIFY_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFIER_VERIFY_SIMPLE
-void uniffi_iota_sdk_ffi_fn_method_ed25519verifier_verify_simple(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_ed25519verifier_verify_simple(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFIER_VERIFY_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFIER_VERIFY_USER
-void uniffi_iota_sdk_ffi_fn_method_ed25519verifier_verify_user(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_ed25519verifier_verify_user(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ED25519VERIFYINGKEY
-void* uniffi_iota_sdk_ffi_fn_clone_ed25519verifyingkey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_ed25519verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ED25519VERIFYINGKEY
-void uniffi_iota_sdk_ffi_fn_free_ed25519verifyingkey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_ed25519verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFYINGKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFYINGKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519verifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519verifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFYINGKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFYINGKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519verifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519verifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFYINGKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ED25519VERIFYINGKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_ed25519verifyingkey_new(void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ed25519verifyingkey_new(uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_VERIFY_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_VERIFY_SIMPLE
-void uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_verify_simple(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_verify_simple(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_VERIFY_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_VERIFY_USER
-void uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_verify_user(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_verify_user(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ED25519VERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_ed25519verifyingkey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ENDOFEPOCHTRANSACTIONKIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ENDOFEPOCHTRANSACTIONKIND
-void* uniffi_iota_sdk_ffi_fn_clone_endofepochtransactionkind(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_endofepochtransactionkind(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ENDOFEPOCHTRANSACTIONKIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ENDOFEPOCHTRANSACTIONKIND
-void uniffi_iota_sdk_ffi_fn_free_endofepochtransactionkind(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_endofepochtransactionkind(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_AUTHENTICATOR_STATE_CREATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_AUTHENTICATOR_STATE_CREATE
-void* uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_authenticator_state_create(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_authenticator_state_create(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_AUTHENTICATOR_STATE_EXPIRE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_AUTHENTICATOR_STATE_EXPIRE
-void* uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_authenticator_state_expire(RustBuffer tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_authenticator_state_expire(RustBuffer tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH
-void* uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH_V2
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH_V2
-void* uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch_v2(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch_v2(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH_V3
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH_V3
-void* uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch_v3(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch_v3(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH_V4
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ENDOFEPOCHTRANSACTIONKIND_NEW_CHANGE_EPOCH_V4
-void* uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch_v4(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_endofepochtransactionkind_new_change_epoch_v4(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ENDOFEPOCHTRANSACTIONKIND_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ENDOFEPOCHTRANSACTIONKIND_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_endofepochtransactionkind_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_endofepochtransactionkind_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ENDOFEPOCHTRANSACTIONKIND_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ENDOFEPOCHTRANSACTIONKIND_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_endofepochtransactionkind_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_endofepochtransactionkind_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ENDOFEPOCHTRANSACTIONKIND_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ENDOFEPOCHTRANSACTIONKIND_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_endofepochtransactionkind_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_endofepochtransactionkind_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_EXECUTIONTIMEOBSERVATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_EXECUTIONTIMEOBSERVATION
-void* uniffi_iota_sdk_ffi_fn_clone_executiontimeobservation(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_executiontimeobservation(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_EXECUTIONTIMEOBSERVATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_EXECUTIONTIMEOBSERVATION
-void uniffi_iota_sdk_ffi_fn_free_executiontimeobservation(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_executiontimeobservation(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATION_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATION_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservation_new(void* key, RustBuffer observations, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservation_new(uint64_t key, RustBuffer observations, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_KEY
-void* uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_OBSERVATIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_OBSERVATIONS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_observations(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_observations(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservation_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_EXECUTIONTIMEOBSERVATIONKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_EXECUTIONTIMEOBSERVATIONKEY
-void* uniffi_iota_sdk_ffi_fn_clone_executiontimeobservationkey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_executiontimeobservationkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_EXECUTIONTIMEOBSERVATIONKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_EXECUTIONTIMEOBSERVATIONKEY
-void uniffi_iota_sdk_ffi_fn_free_executiontimeobservationkey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_executiontimeobservationkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_MAKE_MOVE_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_MAKE_MOVE_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_make_move_vec(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_make_move_vec(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_MERGE_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_MERGE_COINS
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_merge_coins(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_merge_coins(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_MOVE_ENTRY_POINT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_MOVE_ENTRY_POINT
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_move_entry_point(void* package, RustBuffer module, RustBuffer function, RustBuffer type_arguments, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_move_entry_point(uint64_t package, RustBuffer module, RustBuffer function, RustBuffer type_arguments, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_PUBLISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_PUBLISH
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_publish(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_publish(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_SPLIT_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_SPLIT_COINS
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_split_coins(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_split_coins(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_TRANSFER_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_TRANSFER_OBJECTS
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_transfer_objects(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_transfer_objects(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_UPGRADE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONKEY_NEW_UPGRADE
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_upgrade(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservationkey_new_upgrade(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONKEY_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservationkey_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_EXECUTIONTIMEOBSERVATIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_EXECUTIONTIMEOBSERVATIONS
-void* uniffi_iota_sdk_ffi_fn_clone_executiontimeobservations(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_executiontimeobservations(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_EXECUTIONTIMEOBSERVATIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_EXECUTIONTIMEOBSERVATIONS
-void uniffi_iota_sdk_ffi_fn_free_executiontimeobservations(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_executiontimeobservations(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONS_NEW_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_EXECUTIONTIMEOBSERVATIONS_NEW_V1
-void* uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservations_new_v1(RustBuffer execution_time_observations, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_executiontimeobservations_new_v1(RustBuffer execution_time_observations, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_EXECUTIONTIMEOBSERVATIONS_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_executiontimeobservations_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_FAUCETCLIENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_FAUCETCLIENT
-void* uniffi_iota_sdk_ffi_fn_clone_faucetclient(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_faucetclient(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_FAUCETCLIENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_FAUCETCLIENT
-void uniffi_iota_sdk_ffi_fn_free_faucetclient(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_faucetclient(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new(RustBuffer faucet_url, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new(RustBuffer faucet_url, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW_DEVNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW_DEVNET
-void* uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new_devnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new_devnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW_LOCALNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW_LOCALNET
-void* uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new_localnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new_localnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW_TESTNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_FAUCETCLIENT_NEW_TESTNET
-void* uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new_testnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_faucetclient_new_testnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST
-uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request(void* ptr, void* address
+uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request(uint64_t ptr, uint64_t address
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST_AND_WAIT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST_AND_WAIT
-uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request_and_wait(void* ptr, void* address
+uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request_and_wait(uint64_t ptr, uint64_t address
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST_AND_WAIT_FOR_FINALIZED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST_AND_WAIT_FOR_FINALIZED
-uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request_and_wait_for_finalized(void* ptr, void* address, void* client
+uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request_and_wait_for_finalized(uint64_t ptr, uint64_t address, uint64_t client
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST_STATUS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_FAUCETCLIENT_REQUEST_STATUS
-uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request_status(void* ptr, RustBuffer id
+uint64_t uniffi_iota_sdk_ffi_fn_method_faucetclient_request_status(uint64_t ptr, RustBuffer id
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_GENESISOBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_GENESISOBJECT
-void* uniffi_iota_sdk_ffi_fn_clone_genesisobject(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_genesisobject(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_GENESISOBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_GENESISOBJECT
-void uniffi_iota_sdk_ffi_fn_free_genesisobject(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_genesisobject(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GENESISOBJECT_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GENESISOBJECT_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_genesisobject_new(void* data, void* owner, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_genesisobject_new(uint64_t data, uint64_t owner, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_DATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_DATA
-void* uniffi_iota_sdk_ffi_fn_method_genesisobject_data(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_genesisobject_data(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_OBJECT_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_OBJECT_ID
-void* uniffi_iota_sdk_ffi_fn_method_genesisobject_object_id(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_genesisobject_object_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_OBJECT_TYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_OBJECT_TYPE
-void* uniffi_iota_sdk_ffi_fn_method_genesisobject_object_type(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_genesisobject_object_type(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_OWNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_OWNER
-void* uniffi_iota_sdk_ffi_fn_method_genesisobject_owner(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_genesisobject_owner(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_genesisobject_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_genesisobject_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_genesisobject_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_genesisobject_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_genesisobject_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_genesisobject_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISOBJECT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_genesisobject_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_genesisobject_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_GENESISTRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_GENESISTRANSACTION
-void* uniffi_iota_sdk_ffi_fn_clone_genesistransaction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_genesistransaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_GENESISTRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_GENESISTRANSACTION
-void uniffi_iota_sdk_ffi_fn_free_genesistransaction(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_genesistransaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GENESISTRANSACTION_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GENESISTRANSACTION_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_genesistransaction_new(RustBuffer objects, RustBuffer events, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_genesistransaction_new(RustBuffer objects, RustBuffer events, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_EVENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_EVENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_genesistransaction_events(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_genesistransaction_events(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_OBJECTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_genesistransaction_objects(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_genesistransaction_objects(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_genesistransaction_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_genesistransaction_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_genesistransaction_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_genesistransaction_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GENESISTRANSACTION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_genesistransaction_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_genesistransaction_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_GRAPHQLCLIENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_GRAPHQLCLIENT
-void* uniffi_iota_sdk_ffi_fn_clone_graphqlclient(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_graphqlclient(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_GRAPHQLCLIENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_GRAPHQLCLIENT
-void uniffi_iota_sdk_ffi_fn_free_graphqlclient(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_graphqlclient(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new(RustBuffer server, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new(RustBuffer server, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_DEVNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_DEVNET
-void* uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_devnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_devnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_LOCALNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_LOCALNET
-void* uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_localnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_localnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_MAINNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_MAINNET
-void* uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_mainnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_mainnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_TESTNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_GRAPHQLCLIENT_NEW_TESTNET
-void* uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_testnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_graphqlclient_new_testnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_ACTIVE_VALIDATORS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_ACTIVE_VALIDATORS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_active_validators(void* ptr, RustBuffer epoch, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_active_validators(uint64_t ptr, RustBuffer epoch, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_BALANCE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_BALANCE
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_balance(void* ptr, void* address, RustBuffer coin_type
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_balance(uint64_t ptr, uint64_t address, RustBuffer coin_type
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_CHAIN_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_CHAIN_ID
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_chain_id(void* ptr
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_chain_id(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_CHECKPOINT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_CHECKPOINT
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_checkpoint(void* ptr, RustBuffer digest, RustBuffer seq_num
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_checkpoint(uint64_t ptr, RustBuffer digest, RustBuffer seq_num
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_CHECKPOINTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_CHECKPOINTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_checkpoints(void* ptr, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_checkpoints(uint64_t ptr, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_COIN_METADATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_COIN_METADATA
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_coin_metadata(void* ptr, RustBuffer coin_type
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_coin_metadata(uint64_t ptr, RustBuffer coin_type
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_COINS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_coins(void* ptr, void* owner, RustBuffer pagination_filter, RustBuffer coin_type
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_coins(uint64_t ptr, uint64_t owner, RustBuffer pagination_filter, RustBuffer coin_type
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DRY_RUN_TX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DRY_RUN_TX
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dry_run_tx(void* ptr, void* tx, int8_t skip_checks
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dry_run_tx(uint64_t ptr, uint64_t tx, int8_t skip_checks
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DRY_RUN_TX_KIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DRY_RUN_TX_KIND
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dry_run_tx_kind(void* ptr, void* tx_kind, RustBuffer tx_meta, int8_t skip_checks
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dry_run_tx_kind(uint64_t ptr, uint64_t tx_kind, RustBuffer tx_meta, int8_t skip_checks
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DYNAMIC_FIELD
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DYNAMIC_FIELD
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dynamic_field(void* ptr, void* address, void* type_tag, RustBuffer name
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dynamic_field(uint64_t ptr, uint64_t address, uint64_t type_tag, RustBuffer name
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DYNAMIC_FIELDS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DYNAMIC_FIELDS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dynamic_fields(void* ptr, void* address, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dynamic_fields(uint64_t ptr, uint64_t address, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DYNAMIC_OBJECT_FIELD
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_DYNAMIC_OBJECT_FIELD
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dynamic_object_field(void* ptr, void* address, void* type_tag, RustBuffer name
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_dynamic_object_field(uint64_t ptr, uint64_t address, uint64_t type_tag, RustBuffer name
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_epoch(void* ptr, RustBuffer epoch
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_epoch(uint64_t ptr, RustBuffer epoch
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EPOCH_TOTAL_CHECKPOINTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EPOCH_TOTAL_CHECKPOINTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_epoch_total_checkpoints(void* ptr, RustBuffer epoch
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_epoch_total_checkpoints(uint64_t ptr, RustBuffer epoch
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EPOCH_TOTAL_TRANSACTION_BLOCKS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EPOCH_TOTAL_TRANSACTION_BLOCKS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_epoch_total_transaction_blocks(void* ptr, RustBuffer epoch
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_epoch_total_transaction_blocks(uint64_t ptr, RustBuffer epoch
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EVENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EVENTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_events(void* ptr, RustBuffer filter, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_events(uint64_t ptr, RustBuffer filter, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EXECUTE_TX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_EXECUTE_TX
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_execute_tx(void* ptr, RustBuffer signatures, void* tx, RustBuffer wait_for
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_execute_tx(uint64_t ptr, RustBuffer signatures, uint64_t tx, RustBuffer wait_for
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_GAS_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_GAS_COINS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_gas_coins(void* ptr, void* owner, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_gas_coins(uint64_t ptr, uint64_t owner, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IOTA_NAMES_DEFAULT_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IOTA_NAMES_DEFAULT_NAME
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_iota_names_default_name(void* ptr, void* address, RustBuffer format
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_iota_names_default_name(uint64_t ptr, uint64_t address, RustBuffer format
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IOTA_NAMES_LOOKUP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IOTA_NAMES_LOOKUP
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_iota_names_lookup(void* ptr, RustBuffer name
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_iota_names_lookup(uint64_t ptr, RustBuffer name
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IOTA_NAMES_REGISTRATIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IOTA_NAMES_REGISTRATIONS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_iota_names_registrations(void* ptr, void* address, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_iota_names_registrations(uint64_t ptr, uint64_t address, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IS_TX_FINALIZED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IS_TX_FINALIZED
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_is_tx_finalized(void* ptr, void* digest
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_is_tx_finalized(uint64_t ptr, uint64_t digest
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IS_TX_INDEXED_ON_NODE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_IS_TX_INDEXED_ON_NODE
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_is_tx_indexed_on_node(void* ptr, void* digest
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_is_tx_indexed_on_node(uint64_t ptr, uint64_t digest
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_LATEST_CHECKPOINT_SEQUENCE_NUMBER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_LATEST_CHECKPOINT_SEQUENCE_NUMBER
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_latest_checkpoint_sequence_number(void* ptr
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_latest_checkpoint_sequence_number(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MAX_PAGE_SIZE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MAX_PAGE_SIZE
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_max_page_size(void* ptr
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_max_page_size(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_OBJECT_CONTENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_OBJECT_CONTENTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_object_contents(void* ptr, void* object_id, RustBuffer version
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_object_contents(uint64_t ptr, uint64_t object_id, RustBuffer version
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_OBJECT_CONTENTS_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_OBJECT_CONTENTS_BCS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_object_contents_bcs(void* ptr, void* object_id, RustBuffer version
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_object_contents_bcs(uint64_t ptr, uint64_t object_id, RustBuffer version
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_VIEW_CALL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_VIEW_CALL
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_view_call(void* ptr, RustBuffer function_name, RustBuffer type_arguments, RustBuffer arguments
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_view_call(uint64_t ptr, RustBuffer function_name, RustBuffer type_arguments, RustBuffer arguments
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_VIEW_CALL_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_MOVE_VIEW_CALL_JSON
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_view_call_json(void* ptr, RustBuffer function_name, RustBuffer type_arguments, RustBuffer arguments
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_move_view_call_json(uint64_t ptr, RustBuffer function_name, RustBuffer type_arguments, RustBuffer arguments
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_NORMALIZED_MOVE_FUNCTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_NORMALIZED_MOVE_FUNCTION
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_normalized_move_function(void* ptr, void* package, RustBuffer module, RustBuffer function, RustBuffer version
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_normalized_move_function(uint64_t ptr, uint64_t package, RustBuffer module, RustBuffer function, RustBuffer version
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_NORMALIZED_MOVE_MODULE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_NORMALIZED_MOVE_MODULE
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_normalized_move_module(void* ptr, void* package, RustBuffer module, RustBuffer version, RustBuffer pagination_filter_enums, RustBuffer pagination_filter_friends, RustBuffer pagination_filter_functions, RustBuffer pagination_filter_structs
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_normalized_move_module(uint64_t ptr, uint64_t package, RustBuffer module, RustBuffer version, RustBuffer pagination_filter_enums, RustBuffer pagination_filter_friends, RustBuffer pagination_filter_functions, RustBuffer pagination_filter_structs
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_OBJECT
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_object(void* ptr, void* object_id, RustBuffer version
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_object(uint64_t ptr, uint64_t object_id, RustBuffer version
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_OBJECT_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_OBJECT_BCS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_object_bcs(void* ptr, void* object_id
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_object_bcs(uint64_t ptr, uint64_t object_id
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_OBJECTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_objects(void* ptr, RustBuffer filter, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_objects(uint64_t ptr, RustBuffer filter, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGE
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_package(void* ptr, void* address, RustBuffer version
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_package(uint64_t ptr, uint64_t address, RustBuffer version
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGE_LATEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGE_LATEST
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_package_latest(void* ptr, void* address
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_package_latest(uint64_t ptr, uint64_t address
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGE_VERSIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGE_VERSIONS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_package_versions(void* ptr, void* address, RustBuffer after_version, RustBuffer before_version, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_package_versions(uint64_t ptr, uint64_t address, RustBuffer after_version, RustBuffer before_version, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PACKAGES
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_packages(void* ptr, RustBuffer after_checkpoint, RustBuffer before_checkpoint, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_packages(uint64_t ptr, RustBuffer after_checkpoint, RustBuffer before_checkpoint, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PROTOCOL_CONFIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_PROTOCOL_CONFIG
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_protocol_config(void* ptr, RustBuffer version
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_protocol_config(uint64_t ptr, RustBuffer version
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_REFERENCE_GAS_PRICE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_REFERENCE_GAS_PRICE
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_reference_gas_price(void* ptr, RustBuffer epoch
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_reference_gas_price(uint64_t ptr, RustBuffer epoch
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_RUN_QUERY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_RUN_QUERY
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_run_query(void* ptr, RustBuffer query
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_run_query(uint64_t ptr, RustBuffer query
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_SERVICE_CONFIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_SERVICE_CONFIG
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_service_config(void* ptr
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_service_config(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_SET_RPC_SERVER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_SET_RPC_SERVER
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_set_rpc_server(void* ptr, RustBuffer server
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_set_rpc_server(uint64_t ptr, RustBuffer server
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_SUPPLY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_SUPPLY
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_supply(void* ptr, RustBuffer coin_type
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_supply(uint64_t ptr, RustBuffer coin_type
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_TRANSACTION_BLOCKS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_TRANSACTION_BLOCKS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_transaction_blocks(void* ptr
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_transaction_blocks(uint64_t ptr
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_TRANSACTION_BLOCKS_BY_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_TRANSACTION_BLOCKS_BY_DIGEST
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_transaction_blocks_by_digest(void* ptr, void* digest
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_transaction_blocks_by_digest(uint64_t ptr, uint64_t digest
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_TRANSACTION_BLOCKS_BY_SEQ_NUM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TOTAL_TRANSACTION_BLOCKS_BY_SEQ_NUM
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_transaction_blocks_by_seq_num(void* ptr, uint64_t seq_num
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_total_transaction_blocks_by_seq_num(uint64_t ptr, uint64_t seq_num
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTION
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transaction(void* ptr, void* digest
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transaction(uint64_t ptr, uint64_t digest
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTION_DATA_EFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTION_DATA_EFFECTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transaction_data_effects(void* ptr, void* digest
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transaction_data_effects(uint64_t ptr, uint64_t digest
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTION_EFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTION_EFFECTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transaction_effects(void* ptr, void* digest
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transaction_effects(uint64_t ptr, uint64_t digest
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTIONS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTIONS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transactions(void* ptr, RustBuffer filter, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transactions(uint64_t ptr, RustBuffer filter, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTIONS_DATA_EFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTIONS_DATA_EFFECTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transactions_data_effects(void* ptr, RustBuffer filter, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transactions_data_effects(uint64_t ptr, RustBuffer filter, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTIONS_EFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_TRANSACTIONS_EFFECTS
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transactions_effects(void* ptr, RustBuffer filter, RustBuffer pagination_filter
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_transactions_effects(uint64_t ptr, RustBuffer filter, RustBuffer pagination_filter
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_WAIT_FOR_TX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_GRAPHQLCLIENT_WAIT_FOR_TX
-uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_wait_for_tx(void* ptr, void* digest, RustBuffer wait_for, RustBuffer timeout
+uint64_t uniffi_iota_sdk_ffi_fn_method_graphqlclient_wait_for_tx(uint64_t ptr, uint64_t digest, RustBuffer wait_for, RustBuffer timeout
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_IDENTIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_IDENTIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_identifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_identifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_IDENTIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_IDENTIFIER
-void uniffi_iota_sdk_ffi_fn_free_identifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_identifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_IDENTIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_IDENTIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_identifier_new(RustBuffer identifier, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_identifier_new(RustBuffer identifier, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_AS_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_AS_STR
-RustBuffer uniffi_iota_sdk_ffi_fn_method_identifier_as_str(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_identifier_as_str(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_IDENTIFIER_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_identifier_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_INPUT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_INPUT
-void* uniffi_iota_sdk_ffi_fn_clone_input(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_input(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_INPUT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_INPUT
-void uniffi_iota_sdk_ffi_fn_free_input(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_input(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_IMMUTABLE_OR_OWNED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_IMMUTABLE_OR_OWNED
-void* uniffi_iota_sdk_ffi_fn_constructor_input_new_immutable_or_owned(RustBuffer object_ref, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_input_new_immutable_or_owned(RustBuffer object_ref, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_PURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_PURE
-void* uniffi_iota_sdk_ffi_fn_constructor_input_new_pure(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_input_new_pure(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_RECEIVING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_RECEIVING
-void* uniffi_iota_sdk_ffi_fn_constructor_input_new_receiving(RustBuffer object_ref, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_input_new_receiving(RustBuffer object_ref, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_SHARED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INPUT_NEW_SHARED
-void* uniffi_iota_sdk_ffi_fn_constructor_input_new_shared(void* object_id, uint64_t initial_shared_version, int8_t mutable, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_input_new_shared(uint64_t object_id, uint64_t initial_shared_version, int8_t mutable, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INPUT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INPUT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_input_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_input_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INPUT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INPUT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_input_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_input_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INPUT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INPUT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_input_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_input_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_INTENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_INTENT
-void* uniffi_iota_sdk_ffi_fn_clone_intent(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_intent(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_INTENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_INTENT
-void uniffi_iota_sdk_ffi_fn_free_intent(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_intent(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_new(RustBuffer scope, RustBuffer version, RustBuffer app_id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_new(RustBuffer scope, RustBuffer version, RustBuffer app_id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_CONSENSUS_APP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_CONSENSUS_APP
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_new_consensus_app(RustBuffer scope, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_new_consensus_app(RustBuffer scope, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_IOTA_APP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_IOTA_APP
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_new_iota_app(RustBuffer scope, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_new_iota_app(RustBuffer scope, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_IOTA_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_IOTA_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_new_iota_transaction(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_new_iota_transaction(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_PERSONAL_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_INTENT_NEW_PERSONAL_MESSAGE
-void* uniffi_iota_sdk_ffi_fn_constructor_intent_new_personal_message(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_intent_new_personal_message(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_APP_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_APP_ID
-RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_app_id(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_app_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_SCOPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_SCOPE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_scope(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_scope(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_VERSION
-RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_version(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_INTENT_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_intent_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MAKEMOVEVECTOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MAKEMOVEVECTOR
-void* uniffi_iota_sdk_ffi_fn_clone_makemovevector(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_makemovevector(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MAKEMOVEVECTOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MAKEMOVEVECTOR
-void uniffi_iota_sdk_ffi_fn_free_makemovevector(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_makemovevector(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MAKEMOVEVECTOR_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MAKEMOVEVECTOR_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_makemovevector_new(RustBuffer type_tag, RustBuffer elements, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_makemovevector_new(RustBuffer type_tag, RustBuffer elements, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_ELEMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_ELEMENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_makemovevector_elements(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_makemovevector_elements(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_TYPE_TAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_TYPE_TAG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_makemovevector_type_tag(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_makemovevector_type_tag(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_makemovevector_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_makemovevector_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_makemovevector_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_makemovevector_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MAKEMOVEVECTOR_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_makemovevector_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_makemovevector_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MERGECOINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MERGECOINS
-void* uniffi_iota_sdk_ffi_fn_clone_mergecoins(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_mergecoins(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MERGECOINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MERGECOINS
-void uniffi_iota_sdk_ffi_fn_free_mergecoins(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_mergecoins(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MERGECOINS_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MERGECOINS_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_mergecoins_new(void* coin, RustBuffer coins_to_merge, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_mergecoins_new(uint64_t coin, RustBuffer coins_to_merge, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_COIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_COIN
-void* uniffi_iota_sdk_ffi_fn_method_mergecoins_coin(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_mergecoins_coin(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_COINS_TO_MERGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_COINS_TO_MERGE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_mergecoins_coins_to_merge(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_mergecoins_coins_to_merge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_mergecoins_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_mergecoins_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_mergecoins_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_mergecoins_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MERGECOINS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_mergecoins_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_mergecoins_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEARG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEARG
-void* uniffi_iota_sdk_ffi_fn_clone_movearg(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_movearg(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEARG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEARG
-void uniffi_iota_sdk_ffi_fn_free_movearg(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_movearg(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_address(void* address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_address(uint64_t address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_address_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_address_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_address_vec(RustBuffer addresses, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_address_vec(RustBuffer addresses, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS_VEC_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_ADDRESS_VEC_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_address_vec_from_hex(RustBuffer addresses, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_address_vec_from_hex(RustBuffer addresses, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_BOOL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_BOOL
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_bool(int8_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_bool(int8_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_BOOL_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_BOOL_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_bool_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_bool_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_digest(void* digest, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_digest(uint64_t digest, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST_FROM_BASE58
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST_FROM_BASE58
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_digest_from_base58(RustBuffer base58, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_digest_from_base58(RustBuffer base58, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_digest_vec(RustBuffer digests, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_digest_vec(RustBuffer digests, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST_VEC_FROM_BASE58
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_DIGEST_VEC_FROM_BASE58
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_digest_vec_from_base58(RustBuffer digests, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_digest_vec_from_base58(RustBuffer digests, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_OPTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_OPTION
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_option(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_option(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_STRING
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_string(RustBuffer string, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_string(RustBuffer string, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_STRING_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_STRING_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_string_vec(RustBuffer addresses, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_string_vec(RustBuffer addresses, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U128
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U128
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u128(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u128(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U128_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U128_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u128_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u128_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U16
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U16
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u16(uint16_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u16(uint16_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U16_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U16_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u16_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u16_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U256
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U256
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u256(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u256(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U256_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U256_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u256_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u256_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U32
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u32(uint32_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u32(uint32_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U32_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U32_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u32_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u32_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U64
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u64(uint64_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u64(uint64_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U64_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U64_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u64_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u64_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U8
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U8
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u8(uint8_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u8(uint8_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U8_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEARG_U8_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_movearg_u8_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movearg_u8_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEAUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEAUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_clone_moveauthenticator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_moveauthenticator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEAUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEAUTHENTICATOR
-void uniffi_iota_sdk_ffi_fn_free_moveauthenticator(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_moveauthenticator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATOR_NEW_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATOR_NEW_V1
-void* uniffi_iota_sdk_ffi_fn_constructor_moveauthenticator_new_v1(void* move_authenticator_v1, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveauthenticator_new_v1(uint64_t move_authenticator_v1, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATOR_AS_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATOR_AS_V1
-void* uniffi_iota_sdk_ffi_fn_method_moveauthenticator_as_v1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_moveauthenticator_as_v1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEAUTHENTICATORBUILDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEAUTHENTICATORBUILDER
-void* uniffi_iota_sdk_ffi_fn_clone_moveauthenticatorbuilder(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_moveauthenticatorbuilder(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEAUTHENTICATORBUILDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEAUTHENTICATORBUILDER
-void uniffi_iota_sdk_ffi_fn_free_moveauthenticatorbuilder(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_moveauthenticatorbuilder(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATORBUILDER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATORBUILDER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_moveauthenticatorbuilder_new(void* account_id, RustBuffer call_args, RustBuffer type_args, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveauthenticatorbuilder_new(uint64_t account_id, RustBuffer call_args, RustBuffer type_args, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORBUILDER_FINISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORBUILDER_FINISH
-uint64_t uniffi_iota_sdk_ffi_fn_method_moveauthenticatorbuilder_finish(void* ptr, void* client
+uint64_t uniffi_iota_sdk_ffi_fn_method_moveauthenticatorbuilder_finish(uint64_t ptr, uint64_t client
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEAUTHENTICATORV1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEAUTHENTICATORV1
-void* uniffi_iota_sdk_ffi_fn_clone_moveauthenticatorv1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_moveauthenticatorv1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEAUTHENTICATORV1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEAUTHENTICATORV1
-void uniffi_iota_sdk_ffi_fn_free_moveauthenticatorv1(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_moveauthenticatorv1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATORV1_NEW_IMMUTABLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATORV1_NEW_IMMUTABLE
-void* uniffi_iota_sdk_ffi_fn_constructor_moveauthenticatorv1_new_immutable(RustBuffer call_args, RustBuffer type_args, RustBuffer object_to_authenticate, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveauthenticatorv1_new_immutable(RustBuffer call_args, RustBuffer type_args, RustBuffer object_to_authenticate, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATORV1_NEW_SHARED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEAUTHENTICATORV1_NEW_SHARED
-void* uniffi_iota_sdk_ffi_fn_constructor_moveauthenticatorv1_new_shared(RustBuffer call_args, RustBuffer type_args, void* object_to_authenticate, uint64_t initial_shared_version, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveauthenticatorv1_new_shared(RustBuffer call_args, RustBuffer type_args, uint64_t object_to_authenticate, uint64_t initial_shared_version, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_CALL_ARGS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_CALL_ARGS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_call_args(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_call_args(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_OBJECT_TO_AUTHENTICATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_OBJECT_TO_AUTHENTICATE
-void* uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_object_to_authenticate(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_object_to_authenticate(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_TYPE_ARGS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEAUTHENTICATORV1_TYPE_ARGS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_type_args(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_moveauthenticatorv1_type_args(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVECALL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVECALL
-void* uniffi_iota_sdk_ffi_fn_clone_movecall(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_movecall(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVECALL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVECALL
-void uniffi_iota_sdk_ffi_fn_free_movecall(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_movecall(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVECALL_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVECALL_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_movecall_new(void* package, void* module, void* function, RustBuffer type_arguments, RustBuffer arguments, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movecall_new(uint64_t package, uint64_t module, uint64_t function, RustBuffer type_arguments, RustBuffer arguments, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_ARGUMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_ARGUMENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movecall_arguments(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movecall_arguments(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_FUNCTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_FUNCTION
-void* uniffi_iota_sdk_ffi_fn_method_movecall_function(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movecall_function(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_MODULE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_MODULE
-void* uniffi_iota_sdk_ffi_fn_method_movecall_module(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movecall_module(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_PACKAGE
-void* uniffi_iota_sdk_ffi_fn_method_movecall_package(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movecall_package(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_TYPE_ARGUMENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_TYPE_ARGUMENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movecall_type_arguments(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movecall_type_arguments(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movecall_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movecall_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_movecall_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_movecall_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVECALL_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_movecall_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_movecall_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEFUNCTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEFUNCTION
-void* uniffi_iota_sdk_ffi_fn_clone_movefunction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_movefunction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEFUNCTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEFUNCTION
-void uniffi_iota_sdk_ffi_fn_free_movefunction(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_movefunction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_IS_ENTRY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_IS_ENTRY
-int8_t uniffi_iota_sdk_ffi_fn_method_movefunction_is_entry(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_movefunction_is_entry(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_NAME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_name(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_name(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_PARAMETERS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_PARAMETERS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_parameters(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_parameters(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_RETURN_TYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_RETURN_TYPE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_return_type(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_return_type(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_TYPE_PARAMETERS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_TYPE_PARAMETERS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_type_parameters(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_type_parameters(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_VISIBILITY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_VISIBILITY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_visibility(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_visibility(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEFUNCTION_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movefunction_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEPACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEPACKAGE
-void* uniffi_iota_sdk_ffi_fn_clone_movepackage(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_movepackage(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEPACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEPACKAGE
-void uniffi_iota_sdk_ffi_fn_free_movepackage(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_movepackage(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_movepackage_new(void* id, uint64_t version, RustBuffer modules, RustBuffer type_origin_table, RustBuffer linkage_table, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movepackage_new(uint64_t id, uint64_t version, RustBuffer modules, RustBuffer type_origin_table, RustBuffer linkage_table, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_ID
-void* uniffi_iota_sdk_ffi_fn_method_movepackage_id(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movepackage_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_LINKAGE_TABLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_LINKAGE_TABLE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_linkage_table(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_linkage_table(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_MODULES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_MODULES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_modules(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_modules(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_TYPE_ORIGIN_TABLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_TYPE_ORIGIN_TABLE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_type_origin_table(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_type_origin_table(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_movepackage_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movepackage_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGE_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movepackage_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEPACKAGEDATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEPACKAGEDATA
-void* uniffi_iota_sdk_ffi_fn_clone_movepackagedata(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_movepackagedata(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEPACKAGEDATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEPACKAGEDATA
-void uniffi_iota_sdk_ffi_fn_free_movepackagedata(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_movepackagedata(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGEDATA_FROM_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGEDATA_FROM_BASE64
-void* uniffi_iota_sdk_ffi_fn_constructor_movepackagedata_from_base64(RustBuffer base64, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movepackagedata_from_base64(RustBuffer base64, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGEDATA_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGEDATA_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_constructor_movepackagedata_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movepackagedata_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGEDATA_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEPACKAGEDATA_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_movepackagedata_new(RustBuffer modules, RustBuffer dependencies, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_movepackagedata_new(RustBuffer modules, RustBuffer dependencies, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_DEPENDENCIES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_DEPENDENCIES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_dependencies(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_dependencies(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_movepackagedata_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_movepackagedata_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_MODULES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_MODULES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_modules(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_modules(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_TO_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_TO_BASE64
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_to_base64(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_to_base64(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_to_json(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_to_json(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MOVEPACKAGEDATA_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_movepackagedata_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEVIEWARG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MOVEVIEWARG
-void* uniffi_iota_sdk_ffi_fn_clone_moveviewarg(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_moveviewarg(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEVIEWARG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MOVEVIEWARG
-void uniffi_iota_sdk_ffi_fn_free_moveviewarg(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_moveviewarg(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_address(void* value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_address(uint64_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_BOOL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_BOOL
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_bool(int8_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_bool(int8_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_JSON
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_json(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_json(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_NULL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_NULL
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_null(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_null(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_OBJECT_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_OBJECT_ID
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_object_id(void* value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_object_id(uint64_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_OPTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_OPTION
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_option(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_option(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_STRING
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_string(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_string(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_STRING_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_STRING_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_string_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_string_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U128
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U128
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u128(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u128(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U16
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U16
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u16(uint16_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u16(uint16_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U32
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u32(uint32_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u32(uint32_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U64
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u64(uint64_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u64(uint64_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U8
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U8
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u8(uint8_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u8(uint8_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U8_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MOVEVIEWARG_U8_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u8_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_moveviewarg_u8_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGAGGREGATEDSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGAGGREGATEDSIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_multisigaggregatedsignature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigaggregatedsignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGAGGREGATEDSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGAGGREGATEDSIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_multisigaggregatedsignature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigaggregatedsignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGAGGREGATEDSIGNATURE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGAGGREGATEDSIGNATURE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_multisigaggregatedsignature_new(void* committee, RustBuffer signatures, uint16_t bitmap, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_multisigaggregatedsignature_new(uint64_t committee, RustBuffer signatures, uint16_t bitmap, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_BITMAP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_BITMAP
-uint16_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_bitmap(void* ptr, RustCallStatus *out_status
+uint16_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_bitmap(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_COMMITTEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_COMMITTEE
-void* uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_committee(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_committee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_SIGNATURES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_SIGNATURES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_signatures(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_signatures(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATEDSIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigaggregatedsignature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGAGGREGATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGAGGREGATOR
-void* uniffi_iota_sdk_ffi_fn_clone_multisigaggregator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigaggregator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGAGGREGATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGAGGREGATOR
-void uniffi_iota_sdk_ffi_fn_free_multisigaggregator(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigaggregator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGAGGREGATOR_NEW_WITH_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGAGGREGATOR_NEW_WITH_MESSAGE
-void* uniffi_iota_sdk_ffi_fn_constructor_multisigaggregator_new_with_message(void* committee, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_multisigaggregator_new_with_message(uint64_t committee, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGAGGREGATOR_NEW_WITH_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGAGGREGATOR_NEW_WITH_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_constructor_multisigaggregator_new_with_transaction(void* committee, void* transaction, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_multisigaggregator_new_with_transaction(uint64_t committee, uint64_t transaction, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_FINISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_FINISH
-void* uniffi_iota_sdk_ffi_fn_method_multisigaggregator_finish(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigaggregator_finish(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_VERIFIER
-void* uniffi_iota_sdk_ffi_fn_method_multisigaggregator_verifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigaggregator_verifier(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_WITH_SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_WITH_SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_method_multisigaggregator_with_signature(void* ptr, void* signature, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigaggregator_with_signature(uint64_t ptr, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_WITH_VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_WITH_VERIFIER
-void* uniffi_iota_sdk_ffi_fn_method_multisigaggregator_with_verifier(void* ptr, void* verifier, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigaggregator_with_verifier(uint64_t ptr, uint64_t verifier, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGAGGREGATOR_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigaggregator_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigaggregator_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGCOMMITTEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGCOMMITTEE
-void* uniffi_iota_sdk_ffi_fn_clone_multisigcommittee(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigcommittee(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGCOMMITTEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGCOMMITTEE
-void uniffi_iota_sdk_ffi_fn_free_multisigcommittee(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigcommittee(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGCOMMITTEE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGCOMMITTEE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_multisigcommittee_new(RustBuffer members, uint16_t threshold, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_multisigcommittee_new(RustBuffer members, uint16_t threshold, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_DERIVE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_DERIVE_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_multisigcommittee_derive_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_derive_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_IS_VALID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_IS_VALID
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_is_valid(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_is_valid(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_MEMBERS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_MEMBERS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigcommittee_members(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigcommittee_members(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigcommittee_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigcommittee_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_THRESHOLD
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_THRESHOLD
-uint16_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_threshold(void* ptr, RustCallStatus *out_status
+uint16_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_threshold(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigcommittee_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigcommittee_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGCOMMITTEE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigcommittee_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGMEMBER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGMEMBER
-void* uniffi_iota_sdk_ffi_fn_clone_multisigmember(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigmember(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGMEMBER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGMEMBER
-void uniffi_iota_sdk_ffi_fn_free_multisigmember(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigmember(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGMEMBER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGMEMBER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_multisigmember_new(void* public_key, uint8_t weight, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_multisigmember_new(uint64_t public_key, uint8_t weight, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_multisigmember_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmember_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_WEIGHT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_WEIGHT
-uint8_t uniffi_iota_sdk_ffi_fn_method_multisigmember_weight(void* ptr, RustCallStatus *out_status
+uint8_t uniffi_iota_sdk_ffi_fn_method_multisigmember_weight(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmember_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmember_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmember_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmember_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBER_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmember_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmember_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGMEMBERPUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGMEMBERPUBLICKEY
-void* uniffi_iota_sdk_ffi_fn_clone_multisigmemberpublickey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigmemberpublickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGMEMBERPUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGMEMBERPUBLICKEY
-void uniffi_iota_sdk_ffi_fn_free_multisigmemberpublickey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigmemberpublickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ED25519
-void* uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_ed25519(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_ed25519(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ED25519_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ED25519_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_ed25519_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_ed25519_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256K1
-void* uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256k1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256k1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256K1_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256K1_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256k1_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256k1_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256R1
-void* uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256r1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256r1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256R1_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_SECP256R1_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256r1_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_secp256r1_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ZKLOGIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ZKLOGIN
-void* uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_zklogin(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_zklogin(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ZKLOGIN_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_AS_ZKLOGIN_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_zklogin_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_as_zklogin_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_ED25519
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_ed25519(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_ed25519(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_SECP256K1
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_secp256k1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_secp256k1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_SECP256R1
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_secp256r1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_secp256r1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_ZKLOGIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_IS_ZKLOGIN
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_zklogin(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_is_zklogin(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERPUBLICKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmemberpublickey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGMEMBERSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGMEMBERSIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_multisigmembersignature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigmembersignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGMEMBERSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGMEMBERSIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_multisigmembersignature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigmembersignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ED25519
-void* uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_ed25519(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_ed25519(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ED25519_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ED25519_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_ed25519_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_ed25519_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256K1
-void* uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256k1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256k1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256K1_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256K1_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256k1_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256k1_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256R1
-void* uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256r1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256r1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256R1_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_SECP256R1_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256r1_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_secp256r1_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ZKLOGIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ZKLOGIN
-void* uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_zklogin(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_zklogin(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ZKLOGIN_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_AS_ZKLOGIN_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_zklogin_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_as_zklogin_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_ED25519
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_ed25519(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_ed25519(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_SECP256K1
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_secp256k1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_secp256k1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_SECP256R1
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_secp256r1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_secp256r1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_ZKLOGIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_IS_ZKLOGIN
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_zklogin(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_is_zklogin(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGMEMBERSIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_multisigmembersignature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_MULTISIGVERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_multisigverifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_multisigverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_MULTISIGVERIFIER
-void uniffi_iota_sdk_ffi_fn_free_multisigverifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_multisigverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGVERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_MULTISIGVERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_multisigverifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_multisigverifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_multisigverifier_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_multisigverifier_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_WITH_ZKLOGIN_VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_WITH_ZKLOGIN_VERIFIER
-void* uniffi_iota_sdk_ffi_fn_method_multisigverifier_with_zklogin_verifier(void* ptr, void* zklogin_verifier, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_multisigverifier_with_zklogin_verifier(uint64_t ptr, uint64_t zklogin_verifier, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_ZKLOGIN_VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_ZKLOGIN_VERIFIER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigverifier_zklogin_verifier(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigverifier_zklogin_verifier(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_MULTISIGVERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigverifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_multisigverifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_NAME
-void* uniffi_iota_sdk_ffi_fn_clone_name(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_name(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_NAME
-void uniffi_iota_sdk_ffi_fn_free_name(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_name(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_NAME_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_NAME_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_name_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_name_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_FORMAT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_FORMAT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_name_format(void* ptr, RustBuffer format, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_name_format(uint64_t ptr, RustBuffer format, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_IS_SLN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_IS_SLN
-int8_t uniffi_iota_sdk_ffi_fn_method_name_is_sln(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_name_is_sln(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_IS_SUBNAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_IS_SUBNAME
-int8_t uniffi_iota_sdk_ffi_fn_method_name_is_subname(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_name_is_subname(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_LABEL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_LABEL
-RustBuffer uniffi_iota_sdk_ffi_fn_method_name_label(void* ptr, uint32_t index, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_name_label(uint64_t ptr, uint32_t index, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_LABELS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_LABELS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_name_labels(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_name_labels(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_NUM_LABELS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_NUM_LABELS
-uint32_t uniffi_iota_sdk_ffi_fn_method_name_num_labels(void* ptr, RustCallStatus *out_status
+uint32_t uniffi_iota_sdk_ffi_fn_method_name_num_labels(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_PARENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_PARENT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_name_parent(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_name_parent(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAME_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_name_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_NAMEREGISTRATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_NAMEREGISTRATION
-void* uniffi_iota_sdk_ffi_fn_clone_nameregistration(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_nameregistration(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_NAMEREGISTRATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_NAMEREGISTRATION
-void uniffi_iota_sdk_ffi_fn_free_nameregistration(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_nameregistration(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_NAMEREGISTRATION_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_NAMEREGISTRATION_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_nameregistration_new(void* id, void* name, RustBuffer name_str, uint64_t expiration_timestamp_ms, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_nameregistration_new(uint64_t id, uint64_t name, RustBuffer name_str, uint64_t expiration_timestamp_ms, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_EXPIRATION_TIMESTAMP_MS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_EXPIRATION_TIMESTAMP_MS
-uint64_t uniffi_iota_sdk_ffi_fn_method_nameregistration_expiration_timestamp_ms(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_nameregistration_expiration_timestamp_ms(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_ID
-void* uniffi_iota_sdk_ffi_fn_method_nameregistration_id(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_nameregistration_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_NAME
-void* uniffi_iota_sdk_ffi_fn_method_nameregistration_name(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_nameregistration_name(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_NAME_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_NAME_STR
-RustBuffer uniffi_iota_sdk_ffi_fn_method_nameregistration_name_str(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_nameregistration_name_str(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_nameregistration_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_nameregistration_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_nameregistration_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_nameregistration_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_NAMEREGISTRATION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_nameregistration_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_nameregistration_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECT
-void* uniffi_iota_sdk_ffi_fn_clone_object(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_object(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECT
-void uniffi_iota_sdk_ffi_fn_free_object(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_object(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECT_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECT_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_object_new(void* data, void* owner, void* previous_transaction, uint64_t storage_rebate, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_object_new(uint64_t data, uint64_t owner, uint64_t previous_transaction, uint64_t storage_rebate, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_PACKAGE
-void* uniffi_iota_sdk_ffi_fn_method_object_as_package(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_as_package(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_PACKAGE_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_PACKAGE_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_object_as_package_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_object_as_package_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_STRUCT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_object_as_struct(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_object_as_struct(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_STRUCT_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_AS_STRUCT_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_object_as_struct_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_object_as_struct_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_DATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_DATA
-void* uniffi_iota_sdk_ffi_fn_method_object_data(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_data(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_object_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OBJECT_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OBJECT_ID
-void* uniffi_iota_sdk_ffi_fn_method_object_object_id(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_object_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OBJECT_REF
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OBJECT_REF
-RustBuffer uniffi_iota_sdk_ffi_fn_method_object_object_ref(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_object_object_ref(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OBJECT_TYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OBJECT_TYPE
-void* uniffi_iota_sdk_ffi_fn_method_object_object_type(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_object_type(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OWNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_OWNER
-void* uniffi_iota_sdk_ffi_fn_method_object_owner(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_owner(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_PREVIOUS_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_PREVIOUS_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_method_object_previous_transaction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_previous_transaction(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_STORAGE_REBATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_STORAGE_REBATE
-uint64_t uniffi_iota_sdk_ffi_fn_method_object_storage_rebate(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_storage_rebate(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_object_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_object_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_object_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_object_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_object_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_object_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_object_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_object_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECTDATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECTDATA
-void* uniffi_iota_sdk_ffi_fn_clone_objectdata(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_objectdata(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECTDATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECTDATA
-void uniffi_iota_sdk_ffi_fn_free_objectdata(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_objectdata(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTDATA_NEW_MOVE_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTDATA_NEW_MOVE_PACKAGE
-void* uniffi_iota_sdk_ffi_fn_constructor_objectdata_new_move_package(void* move_package, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectdata_new_move_package(uint64_t move_package, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTDATA_NEW_MOVE_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTDATA_NEW_MOVE_STRUCT
-void* uniffi_iota_sdk_ffi_fn_constructor_objectdata_new_move_struct(RustBuffer move_struct, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectdata_new_move_struct(RustBuffer move_struct, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_AS_PACKAGE_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_AS_PACKAGE_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectdata_as_package_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectdata_as_package_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_AS_STRUCT_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_AS_STRUCT_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectdata_as_struct_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectdata_as_struct_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_IS_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_IS_PACKAGE
-int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_is_package(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_is_package(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_IS_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_IS_STRUCT
-int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_is_struct(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_is_struct(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTDATA_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_objectdata_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECTID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECTID
-void* uniffi_iota_sdk_ffi_fn_clone_objectid(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_objectid(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECTID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECTID
-void uniffi_iota_sdk_ffi_fn_free_objectid(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_objectid(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_CLOCK
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_CLOCK
-void* uniffi_iota_sdk_ffi_fn_constructor_objectid_clock(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectid_clock(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_DERIVE_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_DERIVE_ID
-void* uniffi_iota_sdk_ffi_fn_constructor_objectid_derive_id(void* digest, uint64_t count, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectid_derive_id(uint64_t digest, uint64_t count, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_objectid_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectid_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_objectid_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectid_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_SYSTEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_SYSTEM
-void* uniffi_iota_sdk_ffi_fn_constructor_objectid_system(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectid_system(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_ZERO
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTID_ZERO
-void* uniffi_iota_sdk_ffi_fn_constructor_objectid_zero(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objectid_zero(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_DERIVE_DYNAMIC_CHILD_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_DERIVE_DYNAMIC_CHILD_ID
-void* uniffi_iota_sdk_ffi_fn_method_objectid_derive_dynamic_child_id(void* ptr, void* key_type_tag, RustBuffer key_bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_objectid_derive_dynamic_child_id(uint64_t ptr, uint64_t key_type_tag, RustBuffer key_bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_objectid_to_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_objectid_to_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_CANONICAL_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_CANONICAL_STRING
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_canonical_string(void* ptr, int8_t with_prefix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_canonical_string(uint64_t ptr, int8_t with_prefix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_HEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_hex(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_hex(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_SHORT_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_TO_SHORT_STRING
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_short_string(void* ptr, int8_t with_prefix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_to_short_string(uint64_t ptr, int8_t with_prefix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTID_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_objectid_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECTTYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OBJECTTYPE
-void* uniffi_iota_sdk_ffi_fn_clone_objecttype(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_objecttype(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECTTYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OBJECTTYPE
-void uniffi_iota_sdk_ffi_fn_free_objecttype(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_objecttype(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTTYPE_NEW_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTTYPE_NEW_PACKAGE
-void* uniffi_iota_sdk_ffi_fn_constructor_objecttype_new_package(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objecttype_new_package(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTTYPE_NEW_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OBJECTTYPE_NEW_STRUCT
-void* uniffi_iota_sdk_ffi_fn_constructor_objecttype_new_struct(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_objecttype_new_struct(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_AS_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_AS_STRUCT
-void* uniffi_iota_sdk_ffi_fn_method_objecttype_as_struct(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_objecttype_as_struct(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_AS_STRUCT_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_AS_STRUCT_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objecttype_as_struct_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objecttype_as_struct_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_IS_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_IS_PACKAGE
-int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_is_package(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_is_package(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_IS_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_IS_STRUCT
-int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_is_struct(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_is_struct(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OBJECTTYPE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_objecttype_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OWNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_OWNER
-void* uniffi_iota_sdk_ffi_fn_clone_owner(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_owner(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OWNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_OWNER
-void uniffi_iota_sdk_ffi_fn_free_owner(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_owner(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_constructor_owner_new_address(void* address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_owner_new_address(uint64_t address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_IMMUTABLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_IMMUTABLE
-void* uniffi_iota_sdk_ffi_fn_constructor_owner_new_immutable(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_owner_new_immutable(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_OBJECT
-void* uniffi_iota_sdk_ffi_fn_constructor_owner_new_object(void* id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_owner_new_object(uint64_t id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_SHARED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_OWNER_NEW_SHARED
-void* uniffi_iota_sdk_ffi_fn_constructor_owner_new_shared(uint64_t version, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_owner_new_shared(uint64_t version, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_owner_as_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_owner_as_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_ADDRESS_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_ADDRESS_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_as_address_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_as_address_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_OBJECT
-void* uniffi_iota_sdk_ffi_fn_method_owner_as_object(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_owner_as_object(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_OBJECT_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_OBJECT_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_as_object_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_as_object_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_SHARED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_SHARED
-uint64_t uniffi_iota_sdk_ffi_fn_method_owner_as_shared(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_owner_as_shared(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_SHARED_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_AS_SHARED_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_as_shared_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_as_shared_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_ADDRESS
-int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_address(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_IMMUTABLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_IMMUTABLE
-int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_immutable(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_immutable(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_OBJECT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_OBJECT
-int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_object(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_object(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_SHARED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_IS_SHARED
-int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_shared(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_owner_is_shared(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_OWNER_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_owner_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PTBARGUMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PTBARGUMENT
-void* uniffi_iota_sdk_ffi_fn_clone_ptbargument(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_ptbargument(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PTBARGUMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PTBARGUMENT
-void uniffi_iota_sdk_ffi_fn_free_ptbargument(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_ptbargument(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address(void* address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address(uint64_t address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address_vec(RustBuffer addresses, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address_vec(RustBuffer addresses, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS_VEC_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ADDRESS_VEC_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address_vec_from_hex(RustBuffer addresses, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_address_vec_from_hex(RustBuffer addresses, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ASSIGNED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_ASSIGNED
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_assigned(RustBuffer name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_assigned(RustBuffer name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_BOOL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_BOOL
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_bool(int8_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_bool(int8_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_BOOL_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_BOOL_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_bool_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_bool_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest(void* digest, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest(uint64_t digest, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST_FROM_BASE58
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST_FROM_BASE58
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest_from_base58(RustBuffer base58, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest_from_base58(RustBuffer base58, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest_vec(RustBuffer digests, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest_vec(RustBuffer digests, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST_VEC_FROM_BASE58
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_DIGEST_VEC_FROM_BASE58
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest_vec_from_base58(RustBuffer digests, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_digest_vec_from_base58(RustBuffer digests, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_GAS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_GAS
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_gas(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_gas(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_MOVE_ARG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_MOVE_ARG
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_move_arg(void* arg, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_move_arg(uint64_t arg, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OBJECT_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OBJECT_ID
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_object_id(void* id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_object_id(uint64_t id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OBJECT_ID_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OBJECT_ID_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_object_id_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_object_id_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OBJECT_REF
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OBJECT_REF
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_object_ref(RustBuffer id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_object_ref(RustBuffer id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OPTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_OPTION
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_option(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_option(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_RECEIVING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_RECEIVING
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_receiving(void* id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_receiving(uint64_t id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_RECEIVING_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_RECEIVING_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_receiving_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_receiving_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared(void* id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared(uint64_t id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED_MUT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED_MUT
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared_mut(void* id, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared_mut(uint64_t id, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED_MUT_FROM_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_SHARED_MUT_FROM_HEX
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared_mut_from_hex(RustBuffer hex, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_shared_mut_from_hex(RustBuffer hex, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_STRING
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_string(RustBuffer string, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_string(RustBuffer string, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U128
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U128
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u128(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u128(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U128_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U128_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u128_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u128_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U16
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U16
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u16(uint16_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u16(uint16_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U16_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U16_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u16_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u16_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U256
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U256
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u256(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u256(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U256_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U256_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u256_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u256_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U32
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u32(uint32_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u32(uint32_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U32_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U32_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u32_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u32_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U64
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u64(uint64_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u64(uint64_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U64_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U64_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u64_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u64_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U8
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U8
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u8(uint8_t value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u8(uint8_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U8_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PTBARGUMENT_U8_VEC
-void* uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u8_vec(RustBuffer values, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_ptbargument_u8_vec(RustBuffer values, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PASSKEYAUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PASSKEYAUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_clone_passkeyauthenticator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_passkeyauthenticator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PASSKEYAUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PASSKEYAUTHENTICATOR
-void uniffi_iota_sdk_ffi_fn_free_passkeyauthenticator(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_passkeyauthenticator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_AUTHENTICATOR_DATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_AUTHENTICATOR_DATA
-RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_authenticator_data(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_authenticator_data(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_CHALLENGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_CHALLENGE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_challenge(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_challenge(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_CLIENT_DATA_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_CLIENT_DATA_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_client_data_json(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_client_data_json(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_signature(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYAUTHENTICATOR_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_passkeyauthenticator_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PASSKEYPUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PASSKEYPUBLICKEY
-void* uniffi_iota_sdk_ffi_fn_clone_passkeypublickey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_passkeypublickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PASSKEYPUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PASSKEYPUBLICKEY
-void uniffi_iota_sdk_ffi_fn_free_passkeypublickey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_passkeypublickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PASSKEYPUBLICKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PASSKEYPUBLICKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_passkeypublickey_new(void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_passkeypublickey_new(uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_DERIVE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_DERIVE_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_passkeypublickey_derive_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_passkeypublickey_derive_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_INNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_INNER
-void* uniffi_iota_sdk_ffi_fn_method_passkeypublickey_inner(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_passkeypublickey_inner(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeypublickey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeypublickey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_passkeypublickey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_passkeypublickey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYPUBLICKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_passkeypublickey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_passkeypublickey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PASSKEYVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PASSKEYVERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_passkeyverifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_passkeyverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PASSKEYVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PASSKEYVERIFIER
-void uniffi_iota_sdk_ffi_fn_free_passkeyverifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_passkeyverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PASSKEYVERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PASSKEYVERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_passkeyverifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_passkeyverifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYVERIFIER_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYVERIFIER_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_passkeyverifier_verify(void* ptr, RustBuffer message, void* authenticator, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_passkeyverifier_verify(uint64_t ptr, RustBuffer message, uint64_t authenticator, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYVERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PASSKEYVERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyverifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_passkeyverifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PERSONALMESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PERSONALMESSAGE
-void* uniffi_iota_sdk_ffi_fn_clone_personalmessage(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_personalmessage(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PERSONALMESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PERSONALMESSAGE
-void uniffi_iota_sdk_ffi_fn_free_personalmessage(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_personalmessage(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PERSONALMESSAGE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PERSONALMESSAGE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_personalmessage_new(RustBuffer message_bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_personalmessage_new(RustBuffer message_bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_MESSAGE_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_MESSAGE_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_message_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_message_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_SIGNING_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_SIGNING_DIGEST
-RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_signing_digest(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_signing_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_SIGNING_DIGEST_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_SIGNING_DIGEST_HEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_signing_digest_hex(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_signing_digest_hex(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_personalmessage_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_personalmessage_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_personalmessage_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PERSONALMESSAGE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_personalmessage_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_personalmessage_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PROGRAMMABLETRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PROGRAMMABLETRANSACTION
-void* uniffi_iota_sdk_ffi_fn_clone_programmabletransaction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_programmabletransaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PROGRAMMABLETRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PROGRAMMABLETRANSACTION
-void uniffi_iota_sdk_ffi_fn_free_programmabletransaction(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_programmabletransaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PROGRAMMABLETRANSACTION_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PROGRAMMABLETRANSACTION_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_programmabletransaction_new(RustBuffer inputs, RustBuffer commands, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_programmabletransaction_new(RustBuffer inputs, RustBuffer commands, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_COMMANDS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_COMMANDS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_programmabletransaction_commands(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_programmabletransaction_commands(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_INPUTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_INPUTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_programmabletransaction_inputs(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_programmabletransaction_inputs(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_programmabletransaction_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_programmabletransaction_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_programmabletransaction_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_programmabletransaction_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PROGRAMMABLETRANSACTION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_programmabletransaction_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_programmabletransaction_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PUBLISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_PUBLISH
-void* uniffi_iota_sdk_ffi_fn_clone_publish(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_publish(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PUBLISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_PUBLISH
-void uniffi_iota_sdk_ffi_fn_free_publish(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_publish(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PUBLISH_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_PUBLISH_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_publish_new(RustBuffer modules, RustBuffer dependencies, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_publish_new(RustBuffer modules, RustBuffer dependencies, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_DEPENDENCIES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_DEPENDENCIES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_publish_dependencies(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_publish_dependencies(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_MODULES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_MODULES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_publish_modules(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_publish_modules(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_publish_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_publish_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_publish_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_publish_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_PUBLISH_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_publish_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_publish_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1PRIVATEKEY
-void* uniffi_iota_sdk_ffi_fn_clone_secp256k1privatekey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256k1privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1PRIVATEKEY
-void uniffi_iota_sdk_ffi_fn_free_secp256k1privatekey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256k1privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_BECH32
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_bech32(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_bech32(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_MNEMONIC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_MNEMONIC
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_mnemonic(RustBuffer phrase, uint64_t account_index, RustBuffer password, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_mnemonic(RustBuffer phrase, uint64_t account_index, RustBuffer password, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_MNEMONIC_WITH_PATH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_MNEMONIC_WITH_PATH
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_mnemonic_with_path(RustBuffer phrase, RustBuffer path, RustBuffer password, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_mnemonic_with_path(RustBuffer phrase, RustBuffer path, RustBuffer password, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PRIVATEKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_new(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1privatekey_new(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_SIGN_PERSONAL_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_SIGN_PERSONAL_MESSAGE
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_sign_personal_message(void* ptr, void* message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_sign_personal_message(uint64_t ptr, uint64_t message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_SIGN_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_SIGN_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_sign_transaction(void* ptr, void* transaction, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_sign_transaction(uint64_t ptr, uint64_t transaction, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_BECH32
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_bech32(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_bech32(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TRY_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TRY_SIGN
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_try_sign(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_try_sign(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TRY_SIGN_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TRY_SIGN_SIMPLE
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_try_sign_simple(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_try_sign_simple(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TRY_SIGN_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_TRY_SIGN_USER
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_try_sign_user(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_try_sign_user(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_VERIFYING_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_VERIFYING_KEY
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_verifying_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_verifying_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PRIVATEKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1privatekey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1PUBLICKEY
-void* uniffi_iota_sdk_ffi_fn_clone_secp256k1publickey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256k1publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1PUBLICKEY
-void uniffi_iota_sdk_ffi_fn_free_secp256k1publickey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256k1publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PUBLICKEY_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PUBLICKEY_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PUBLICKEY_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PUBLICKEY_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1publickey_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1publickey_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PUBLICKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1PUBLICKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1publickey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1publickey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_DERIVE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_DERIVE_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_derive_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_derive_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_TO_FLAGGED_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_TO_FLAGGED_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_to_flagged_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_to_flagged_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1PUBLICKEY_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1publickey_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_secp256k1signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256k1signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1SIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_secp256k1signature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256k1signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1SIGNATURE_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1SIGNATURE_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1SIGNATURE_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1SIGNATURE_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1signature_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1signature_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1SIGNATURE_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1SIGNATURE_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1signature_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1signature_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1signature_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1signature_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1signature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1signature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1signature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1signature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1SIGNATURE_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1signature_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1signature_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1VERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_secp256k1verifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256k1verifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1VERIFIER
-void uniffi_iota_sdk_ffi_fn_free_secp256k1verifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256k1verifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFIER_VERIFY_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFIER_VERIFY_SIMPLE
-void uniffi_iota_sdk_ffi_fn_method_secp256k1verifier_verify_simple(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256k1verifier_verify_simple(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFIER_VERIFY_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFIER_VERIFY_USER
-void uniffi_iota_sdk_ffi_fn_method_secp256k1verifier_verify_user(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256k1verifier_verify_user(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256K1VERIFYINGKEY
-void* uniffi_iota_sdk_ffi_fn_clone_secp256k1verifyingkey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256k1verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256K1VERIFYINGKEY
-void uniffi_iota_sdk_ffi_fn_free_secp256k1verifyingkey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256k1verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFYINGKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFYINGKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFYINGKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFYINGKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFYINGKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256K1VERIFYINGKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifyingkey_new(void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256k1verifyingkey_new(uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_VERIFY_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_VERIFY_SIMPLE
-void uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_verify_simple(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_verify_simple(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_VERIFY_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_VERIFY_USER
-void uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_verify_user(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_verify_user(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256K1VERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256k1verifyingkey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1PRIVATEKEY
-void* uniffi_iota_sdk_ffi_fn_clone_secp256r1privatekey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256r1privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1PRIVATEKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1PRIVATEKEY
-void uniffi_iota_sdk_ffi_fn_free_secp256r1privatekey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256r1privatekey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_BECH32
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_bech32(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_bech32(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_MNEMONIC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_MNEMONIC
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_mnemonic(RustBuffer phrase, uint64_t account_index, RustBuffer password, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_mnemonic(RustBuffer phrase, uint64_t account_index, RustBuffer password, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_MNEMONIC_WITH_PATH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_MNEMONIC_WITH_PATH
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_mnemonic_with_path(RustBuffer phrase, RustBuffer path, RustBuffer password, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_mnemonic_with_path(RustBuffer phrase, RustBuffer path, RustBuffer password, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PRIVATEKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_new(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1privatekey_new(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_SIGN_PERSONAL_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_SIGN_PERSONAL_MESSAGE
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_sign_personal_message(void* ptr, void* message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_sign_personal_message(uint64_t ptr, uint64_t message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_SIGN_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_SIGN_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_sign_transaction(void* ptr, void* transaction, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_sign_transaction(uint64_t ptr, uint64_t transaction, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_BECH32
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_bech32(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_bech32(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TRY_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TRY_SIGN
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_try_sign(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_try_sign(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TRY_SIGN_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TRY_SIGN_SIMPLE
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_try_sign_simple(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_try_sign_simple(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TRY_SIGN_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_TRY_SIGN_USER
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_try_sign_user(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_try_sign_user(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_VERIFYING_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_VERIFYING_KEY
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_verifying_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_verifying_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PRIVATEKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1privatekey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1PUBLICKEY
-void* uniffi_iota_sdk_ffi_fn_clone_secp256r1publickey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256r1publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1PUBLICKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1PUBLICKEY
-void uniffi_iota_sdk_ffi_fn_free_secp256r1publickey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256r1publickey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PUBLICKEY_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PUBLICKEY_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1publickey_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PUBLICKEY_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PUBLICKEY_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1publickey_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1publickey_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PUBLICKEY_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1PUBLICKEY_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1publickey_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1publickey_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_DERIVE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_DERIVE_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_derive_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_derive_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_TO_FLAGGED_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_TO_FLAGGED_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_to_flagged_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_to_flagged_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1PUBLICKEY_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1publickey_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_secp256r1signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256r1signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1SIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_secp256r1signature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256r1signature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1SIGNATURE_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1SIGNATURE_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1signature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1SIGNATURE_FROM_STR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1SIGNATURE_FROM_STR
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1signature_from_str(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1signature_from_str(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1SIGNATURE_GENERATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1SIGNATURE_GENERATE
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1signature_generate(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1signature_generate(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1signature_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1signature_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1signature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1signature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1signature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1signature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1SIGNATURE_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1signature_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1signature_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1VERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_secp256r1verifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256r1verifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1VERIFIER
-void uniffi_iota_sdk_ffi_fn_free_secp256r1verifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256r1verifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFIER_VERIFY_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFIER_VERIFY_SIMPLE
-void uniffi_iota_sdk_ffi_fn_method_secp256r1verifier_verify_simple(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256r1verifier_verify_simple(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFIER_VERIFY_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFIER_VERIFY_USER
-void uniffi_iota_sdk_ffi_fn_method_secp256r1verifier_verify_user(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256r1verifier_verify_user(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SECP256R1VERIFYINGKEY
-void* uniffi_iota_sdk_ffi_fn_clone_secp256r1verifyingkey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_secp256r1verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1VERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SECP256R1VERIFYINGKEY
-void uniffi_iota_sdk_ffi_fn_free_secp256r1verifyingkey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_secp256r1verifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFYINGKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFYINGKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFYINGKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFYINGKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFYINGKEY_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SECP256R1VERIFYINGKEY_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifyingkey_new(void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_secp256r1verifyingkey_new(uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_VERIFY_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_VERIFY_SIMPLE
-void uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_verify_simple(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_verify_simple(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_VERIFY_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_VERIFY_USER
-void uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_verify_user(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_verify_user(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SECP256R1VERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_secp256r1verifyingkey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLEKEYPAIR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLEKEYPAIR
-void* uniffi_iota_sdk_ffi_fn_clone_simplekeypair(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_simplekeypair(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLEKEYPAIR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLEKEYPAIR
-void uniffi_iota_sdk_ffi_fn_free_simplekeypair(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_simplekeypair(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_BECH32
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_bech32(RustBuffer value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_bech32(RustBuffer value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_ED25519
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_ed25519(void* keypair, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_ed25519(uint64_t keypair, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_SECP256K1
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_secp256k1(void* keypair, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_secp256k1(uint64_t keypair, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEKEYPAIR_FROM_SECP256R1
-void* uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_secp256r1(void* keypair, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplekeypair_from_secp256r1(uint64_t keypair, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_simplekeypair_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplekeypair_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_SIGN_PERSONAL_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_SIGN_PERSONAL_MESSAGE
-void* uniffi_iota_sdk_ffi_fn_method_simplekeypair_sign_personal_message(void* ptr, void* message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplekeypair_sign_personal_message(uint64_t ptr, uint64_t message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_SIGN_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_SIGN_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_method_simplekeypair_sign_transaction(void* ptr, void* transaction, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplekeypair_sign_transaction(uint64_t ptr, uint64_t transaction, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_BECH32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_BECH32
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_bech32(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_bech32(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TRY_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TRY_SIGN
-void* uniffi_iota_sdk_ffi_fn_method_simplekeypair_try_sign(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplekeypair_try_sign(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TRY_SIGN_USER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_TRY_SIGN_USER
-void* uniffi_iota_sdk_ffi_fn_method_simplekeypair_try_sign_user(void* ptr, RustBuffer message, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplekeypair_try_sign_user(uint64_t ptr, RustBuffer message, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_VERIFYING_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_VERIFYING_KEY
-void* uniffi_iota_sdk_ffi_fn_method_simplekeypair_verifying_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplekeypair_verifying_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEKEYPAIR_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplekeypair_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLESIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLESIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_simplesignature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_simplesignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLESIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLESIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_simplesignature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_simplesignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLESIGNATURE_NEW_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLESIGNATURE_NEW_ED25519
-void* uniffi_iota_sdk_ffi_fn_constructor_simplesignature_new_ed25519(void* signature, void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplesignature_new_ed25519(uint64_t signature, uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLESIGNATURE_NEW_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLESIGNATURE_NEW_SECP256K1
-void* uniffi_iota_sdk_ffi_fn_constructor_simplesignature_new_secp256k1(void* signature, void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplesignature_new_secp256k1(uint64_t signature, uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLESIGNATURE_NEW_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLESIGNATURE_NEW_SECP256R1
-void* uniffi_iota_sdk_ffi_fn_constructor_simplesignature_new_secp256r1(void* signature, void* public_key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simplesignature_new_secp256r1(uint64_t signature, uint64_t public_key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_PUB_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_PUB_KEY
-void* uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_pub_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_pub_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_PUB_KEY_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_PUB_KEY_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_pub_key_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_pub_key_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_SIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_SIG
-void* uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_sig(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_sig(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_SIG_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_ED25519_SIG_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_sig_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_ed25519_sig_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_IS_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_IS_ED25519
-int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_is_ed25519(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_is_ed25519(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_IS_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_IS_SECP256K1
-int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_is_secp256k1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_is_secp256k1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_IS_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_IS_SECP256R1
-int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_is_secp256r1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_is_secp256r1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_PUB_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_PUB_KEY
-void* uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_pub_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_pub_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_PUB_KEY_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_PUB_KEY_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_pub_key_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_pub_key_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_SIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_SIG
-void* uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_sig(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_sig(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_SIG_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256K1_SIG_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_sig_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256k1_sig_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_PUB_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_PUB_KEY
-void* uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_pub_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_pub_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_PUB_KEY_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_PUB_KEY_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_pub_key_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_pub_key_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_SIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_SIG
-void* uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_sig(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_sig(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_SIG_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_SECP256R1_SIG_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_sig_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_secp256r1_sig_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLESIGNATURE_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simplesignature_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLEVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLEVERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_simpleverifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_simpleverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLEVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLEVERIFIER
-void uniffi_iota_sdk_ffi_fn_free_simpleverifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_simpleverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEVERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEVERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_simpleverifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simpleverifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFIER_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFIER_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_simpleverifier_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_simpleverifier_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLEVERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SIMPLEVERIFYINGKEY
-void* uniffi_iota_sdk_ffi_fn_clone_simpleverifyingkey(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_simpleverifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLEVERIFYINGKEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SIMPLEVERIFYINGKEY
-void uniffi_iota_sdk_ffi_fn_free_simpleverifyingkey(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_simpleverifyingkey(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEVERIFYINGKEY_FROM_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEVERIFYINGKEY_FROM_DER
-void* uniffi_iota_sdk_ffi_fn_constructor_simpleverifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simpleverifyingkey_from_der(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEVERIFYINGKEY_FROM_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SIMPLEVERIFYINGKEY_FROM_PEM
-void* uniffi_iota_sdk_ffi_fn_constructor_simpleverifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_simpleverifyingkey_from_pem(RustBuffer s, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_TO_DER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_TO_DER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_to_der(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_to_der(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_TO_PEM
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_TO_PEM
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_to_pem(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_to_pem(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SIMPLEVERIFYINGKEY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_simpleverifyingkey_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SPLITCOINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SPLITCOINS
-void* uniffi_iota_sdk_ffi_fn_clone_splitcoins(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_splitcoins(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SPLITCOINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SPLITCOINS
-void uniffi_iota_sdk_ffi_fn_free_splitcoins(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_splitcoins(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SPLITCOINS_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SPLITCOINS_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_splitcoins_new(void* coin, RustBuffer amounts, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_splitcoins_new(uint64_t coin, RustBuffer amounts, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_AMOUNTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_AMOUNTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_splitcoins_amounts(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_splitcoins_amounts(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_COIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_COIN
-void* uniffi_iota_sdk_ffi_fn_method_splitcoins_coin(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_splitcoins_coin(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_splitcoins_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_splitcoins_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_splitcoins_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_splitcoins_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SPLITCOINS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_splitcoins_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_splitcoins_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_STRUCTTAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_STRUCTTAG
-void* uniffi_iota_sdk_ffi_fn_clone_structtag(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_structtag(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_STRUCTTAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_STRUCTTAG
-void uniffi_iota_sdk_ffi_fn_free_structtag(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_structtag(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new(void* address, void* module, void* name, RustBuffer type_params, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new(uint64_t address, uint64_t module, uint64_t name, RustBuffer type_params, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_ASCII_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_ASCII_STRING
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_ascii_string(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_ascii_string(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_BALANCE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_BALANCE
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_balance(void* type_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_balance(uint64_t type_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_CLOCK
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_CLOCK
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_clock(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_clock(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_COIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_COIN
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_coin(void* type_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_coin(uint64_t type_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_COIN_MANAGER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_COIN_MANAGER
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_coin_manager(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_coin_manager(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_COIN_METADATA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_COIN_METADATA
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_coin_metadata(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_coin_metadata(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_CONFIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_CONFIG
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_config(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_config(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_CONFIG_SETTING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_CONFIG_SETTING
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_config_setting(void* type_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_config_setting(uint64_t type_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DENY_LIST_ADDRESS_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DENY_LIST_ADDRESS_KEY
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_deny_list_address_key(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_deny_list_address_key(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DENY_LIST_CONFIG_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DENY_LIST_CONFIG_KEY
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_deny_list_config_key(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_deny_list_config_key(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DENY_LIST_GLOBAL_PAUSE_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DENY_LIST_GLOBAL_PAUSE_KEY
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_deny_list_global_pause_key(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_deny_list_global_pause_key(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DISPLAY_CREATED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DISPLAY_CREATED
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_display_created(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_display_created(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DYNAMIC_OBJECT_FIELD_WRAPPER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_DYNAMIC_OBJECT_FIELD_WRAPPER
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_dynamic_object_field_wrapper(void* type_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_dynamic_object_field_wrapper(uint64_t type_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_FIELD
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_FIELD
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_field(void* key, void* value, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_field(uint64_t key, uint64_t value, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_GAS_COIN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_GAS_COIN
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_gas_coin(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_gas_coin(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_ID
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_id(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_id(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_COIN_TYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_COIN_TYPE
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_coin_type(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_coin_type(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_SYSTEM_ADMIN_CAP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_SYSTEM_ADMIN_CAP
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_system_admin_cap(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_system_admin_cap(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_SYSTEM_STATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_SYSTEM_STATE
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_system_state(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_system_state(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_TREASURY_CAP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_IOTA_TREASURY_CAP
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_treasury_cap(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_iota_treasury_cap(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_NAME
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_name(void* address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_name(uint64_t address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_STAKED_IOTA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_STAKED_IOTA
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_staked_iota(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_staked_iota(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_STRING
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_string(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_string(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_SYSTEM_EPOCH_INFO_EVENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_SYSTEM_EPOCH_INFO_EVENT
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_system_epoch_info_event(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_system_epoch_info_event(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TIME_LOCK
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TIME_LOCK
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_time_lock(void* type_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_time_lock(uint64_t type_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TIMELOCKED_STAKED_IOTA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TIMELOCKED_STAKED_IOTA
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_timelocked_staked_iota(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_timelocked_staked_iota(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TRANSFER_RECEIVING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TRANSFER_RECEIVING
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_transfer_receiving(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_transfer_receiving(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TREASURY_CAP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_TREASURY_CAP
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_treasury_cap(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_treasury_cap(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UID
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_uid(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_uid(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UPGRADE_CAP
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UPGRADE_CAP
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_upgrade_cap(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_upgrade_cap(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UPGRADE_RECEIPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UPGRADE_RECEIPT
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_upgrade_receipt(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_upgrade_receipt(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UPGRADE_TICKET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_UPGRADE_TICKET
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_upgrade_ticket(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_upgrade_ticket(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_VERSION_UPDATED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_STRUCTTAG_NEW_VERSION_UPDATED
-void* uniffi_iota_sdk_ffi_fn_constructor_structtag_new_version_updated(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_structtag_new_version_updated(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_structtag_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_structtag_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_COIN_TYPE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_COIN_TYPE
-void* uniffi_iota_sdk_ffi_fn_method_structtag_coin_type(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_structtag_coin_type(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_COIN_TYPE_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_COIN_TYPE_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_coin_type_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_coin_type_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_MODULE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_MODULE
-void* uniffi_iota_sdk_ffi_fn_method_structtag_module(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_structtag_module(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_NAME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_NAME
-void* uniffi_iota_sdk_ffi_fn_method_structtag_name(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_structtag_name(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_TO_CANONICAL_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_TO_CANONICAL_STRING
-RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_to_canonical_string(void* ptr, int8_t with_prefix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_to_canonical_string(uint64_t ptr, int8_t with_prefix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_TYPE_ARGS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_TYPE_ARGS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_type_args(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_type_args(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_STRUCTTAG_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_structtag_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SYSTEMPACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_SYSTEMPACKAGE
-void* uniffi_iota_sdk_ffi_fn_clone_systempackage(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_systempackage(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SYSTEMPACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_SYSTEMPACKAGE
-void uniffi_iota_sdk_ffi_fn_free_systempackage(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_systempackage(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SYSTEMPACKAGE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_SYSTEMPACKAGE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_systempackage_new(uint64_t version, RustBuffer modules, RustBuffer dependencies, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_systempackage_new(uint64_t version, RustBuffer modules, RustBuffer dependencies, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_DEPENDENCIES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_DEPENDENCIES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_systempackage_dependencies(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_systempackage_dependencies(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_MODULES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_MODULES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_systempackage_modules(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_systempackage_modules(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_systempackage_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_systempackage_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_systempackage_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_systempackage_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_systempackage_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_systempackage_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_SYSTEMPACKAGE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_systempackage_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_systempackage_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_clone_transaction(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTION
-void uniffi_iota_sdk_ffi_fn_free_transaction(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transaction(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTION_FROM_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTION_FROM_BASE64
-void* uniffi_iota_sdk_ffi_fn_constructor_transaction_from_base64(RustBuffer base64, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transaction_from_base64(RustBuffer base64, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTION_NEW_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTION_NEW_V1
-void* uniffi_iota_sdk_ffi_fn_constructor_transaction_new_v1(void* transaction_v1, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transaction_new_v1(uint64_t transaction_v1, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_AS_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_AS_V1
-void* uniffi_iota_sdk_ffi_fn_method_transaction_as_v1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transaction_as_v1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_transaction_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transaction_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_EXPIRATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_EXPIRATION
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_expiration(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_expiration(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_GAS_PAYMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_GAS_PAYMENT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_gas_payment(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_gas_payment(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_KIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_KIND
-void* uniffi_iota_sdk_ffi_fn_method_transaction_kind(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transaction_kind(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_SENDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_SENDER
-void* uniffi_iota_sdk_ffi_fn_method_transaction_sender(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transaction_sender(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_SIGNING_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_SIGNING_DIGEST
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_signing_digest(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_signing_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_SIGNING_DIGEST_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_SIGNING_DIGEST_HEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_signing_digest_hex(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_signing_digest_hex(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_TO_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_TO_BASE64
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_to_base64(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_to_base64(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transaction_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_transaction_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transaction_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_transaction_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transaction_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONBUILDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONBUILDER
-void* uniffi_iota_sdk_ffi_fn_clone_transactionbuilder(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactionbuilder(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONBUILDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONBUILDER
-void uniffi_iota_sdk_ffi_fn_free_transactionbuilder(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactionbuilder(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONBUILDER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONBUILDER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionbuilder_new(void* sender, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionbuilder_new(uint64_t sender, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_EXECUTE_WITH_GAS_STATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_EXECUTE_WITH_GAS_STATION
-uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_execute_with_gas_station(void* ptr, void* signer
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_execute_with_gas_station(uint64_t ptr, uint64_t signer
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_EXPIRATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_EXPIRATION
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_expiration(void* ptr, uint64_t epoch, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_expiration(uint64_t ptr, uint64_t epoch, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_FINISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_FINISH
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_finish(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_finish(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas(void* ptr, RustBuffer object_refs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas(uint64_t ptr, RustBuffer object_refs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS_BUDGET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS_BUDGET
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas_budget(void* ptr, uint64_t budget, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas_budget(uint64_t ptr, uint64_t budget, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS_PRICE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS_PRICE
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas_price(void* ptr, uint64_t price, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas_price(uint64_t ptr, uint64_t price, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS_STATION_SPONSOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_GAS_STATION_SPONSOR
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas_station_sponsor(void* ptr, RustBuffer url, RustBuffer duration, RustBuffer headers, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_gas_station_sponsor(uint64_t ptr, RustBuffer url, RustBuffer duration, RustBuffer headers, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_MAKE_MOVE_VEC
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_MAKE_MOVE_VEC
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_make_move_vec(void* ptr, RustBuffer elements, void* type_tag, RustBuffer name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_make_move_vec(uint64_t ptr, RustBuffer elements, uint64_t type_tag, RustBuffer name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_MERGE_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_MERGE_COINS
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_merge_coins(void* ptr, void* primary_coin, RustBuffer consumed_coins, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_merge_coins(uint64_t ptr, uint64_t primary_coin, RustBuffer consumed_coins, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_MOVE_CALL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_MOVE_CALL
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_move_call(void* ptr, void* package, void* module, void* function, RustBuffer arguments, RustBuffer type_args, RustBuffer names, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_move_call(uint64_t ptr, uint64_t package, uint64_t module, uint64_t function, RustBuffer arguments, RustBuffer type_args, RustBuffer names, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_PUBLISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_PUBLISH
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_publish(void* ptr, void* package_data, RustBuffer upgrade_cap_name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_publish(uint64_t ptr, uint64_t package_data, RustBuffer upgrade_cap_name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SEND_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SEND_COINS
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_send_coins(void* ptr, RustBuffer coins, void* recipient, RustBuffer amount, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_send_coins(uint64_t ptr, RustBuffer coins, uint64_t recipient, RustBuffer amount, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SEND_IOTA
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SEND_IOTA
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_send_iota(void* ptr, void* recipient, void* amount, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_send_iota(uint64_t ptr, uint64_t recipient, uint64_t amount, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SET_SENDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SET_SENDER
-void uniffi_iota_sdk_ffi_fn_method_transactionbuilder_set_sender(void* ptr, void* sender, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_transactionbuilder_set_sender(uint64_t ptr, uint64_t sender, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SPLIT_COINS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SPLIT_COINS
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_split_coins(void* ptr, void* coin, RustBuffer amounts, RustBuffer names, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_split_coins(uint64_t ptr, uint64_t coin, RustBuffer amounts, RustBuffer names, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SPONSOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_SPONSOR
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_sponsor(void* ptr, void* sponsor, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_sponsor(uint64_t ptr, uint64_t sponsor, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_STAKE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_STAKE
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_stake(void* ptr, void* stake, void* validator_address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_stake(uint64_t ptr, uint64_t stake, uint64_t validator_address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_TRANSFER_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_TRANSFER_OBJECTS
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_transfer_objects(void* ptr, void* recipient, RustBuffer objects, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_transfer_objects(uint64_t ptr, uint64_t recipient, RustBuffer objects, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_UNSTAKE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_UNSTAKE
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_unstake(void* ptr, void* staked_iota, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_unstake(uint64_t ptr, uint64_t staked_iota, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_UPGRADE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_UPGRADE
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_upgrade(void* ptr, void* package_id, void* package_data, void* upgrade_ticket, RustBuffer name, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_upgrade(uint64_t ptr, uint64_t package_id, uint64_t package_data, uint64_t upgrade_ticket, RustBuffer name, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_WITH_CLIENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_WITH_CLIENT
-void* uniffi_iota_sdk_ffi_fn_method_transactionbuilder_with_client(void* ptr, void* client, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionbuilder_with_client(uint64_t ptr, uint64_t client, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONBUILDER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionbuilder_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionbuilder_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONEFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONEFFECTS
-void* uniffi_iota_sdk_ffi_fn_clone_transactioneffects(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactioneffects(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONEFFECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONEFFECTS
-void uniffi_iota_sdk_ffi_fn_free_transactioneffects(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactioneffects(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONEFFECTS_NEW_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONEFFECTS_NEW_V1
-void* uniffi_iota_sdk_ffi_fn_constructor_transactioneffects_new_v1(RustBuffer effects, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactioneffects_new_v1(RustBuffer effects, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_AS_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_AS_V1
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactioneffects_as_v1(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactioneffects_as_v1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_transactioneffects_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_IS_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_IS_V1
-int8_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_is_v1(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_is_v1(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactioneffects_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactioneffects_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEFFECTS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactioneffects_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONEVENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONEVENTS
-void* uniffi_iota_sdk_ffi_fn_clone_transactionevents(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactionevents(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONEVENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONEVENTS
-void uniffi_iota_sdk_ffi_fn_free_transactionevents(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactionevents(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONEVENTS_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONEVENTS_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionevents_new(RustBuffer events, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionevents_new(RustBuffer events, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEVENTS_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEVENTS_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_transactionevents_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionevents_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEVENTS_EVENTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONEVENTS_EVENTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionevents_events(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionevents_events(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONKIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONKIND
-void* uniffi_iota_sdk_ffi_fn_clone_transactionkind(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactionkind(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONKIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONKIND
-void uniffi_iota_sdk_ffi_fn_free_transactionkind(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactionkind(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_AUTHENTICATOR_STATE_UPDATE_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_AUTHENTICATOR_STATE_UPDATE_V1
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_authenticator_state_update_v1(RustBuffer tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_authenticator_state_update_v1(RustBuffer tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_CONSENSUS_COMMIT_PROLOGUE_V1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_CONSENSUS_COMMIT_PROLOGUE_V1
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_consensus_commit_prologue_v1(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_consensus_commit_prologue_v1(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_END_OF_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_END_OF_EPOCH
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_end_of_epoch(RustBuffer tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_end_of_epoch(RustBuffer tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_GENESIS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_GENESIS
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_genesis(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_genesis(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_PROGRAMMABLE_TRANSACTION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_PROGRAMMABLE_TRANSACTION
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_programmable_transaction(void* tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_programmable_transaction(uint64_t tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_RANDOMNESS_STATE_UPDATE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONKIND_NEW_RANDOMNESS_STATE_UPDATE
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_randomness_state_update(RustBuffer tx, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionkind_new_randomness_state_update(RustBuffer tx, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONKIND_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONKIND_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionkind_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionkind_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONKIND_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONKIND_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_transactionkind_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactionkind_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONKIND_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONKIND_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_transactionkind_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactionkind_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONSIGNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONSIGNER
-void* uniffi_iota_sdk_ffi_fn_clone_transactionsigner(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactionsigner(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONSIGNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONSIGNER
-void uniffi_iota_sdk_ffi_fn_free_transactionsigner(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactionsigner(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_ED25519
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_ED25519
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_ed25519(void* key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_ed25519(uint64_t key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_KEYPAIR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_KEYPAIR
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_keypair(void* key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_keypair(uint64_t key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_MOVE_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_MOVE_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_move_authenticator(void* auth, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_move_authenticator(uint64_t auth, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_SECP256K1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_SECP256K1
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_secp256k1(void* key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_secp256k1(uint64_t key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_SECP256R1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_FROM_SECP256R1
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_secp256r1(void* key, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_from_secp256r1(uint64_t key, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONSIGNER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_new(void* signer_fn, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionsigner_new(uint64_t signer_fn, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONSIGNER_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONSIGNER_SIGN
-uint64_t uniffi_iota_sdk_ffi_fn_method_transactionsigner_sign(void* ptr, void* txn
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionsigner_sign(uint64_t ptr, uint64_t txn
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONSIGNERFN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONSIGNERFN
-void* uniffi_iota_sdk_ffi_fn_clone_transactionsignerfn(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactionsignerfn(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONSIGNERFN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONSIGNERFN
-void uniffi_iota_sdk_ffi_fn_free_transactionsignerfn(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactionsignerfn(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_INIT_CALLBACK_VTABLE_TRANSACTIONSIGNERFN
@@ -6551,1082 +6544,1082 @@ void uniffi_iota_sdk_ffi_fn_init_callback_vtable_transactionsignerfn(UniffiVTabl
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONSIGNERFN_SIGN
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONSIGNERFN_SIGN
-uint64_t uniffi_iota_sdk_ffi_fn_method_transactionsignerfn_sign(void* ptr, void* transaction
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionsignerfn_sign(uint64_t ptr, uint64_t transaction
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONV1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSACTIONV1
-void* uniffi_iota_sdk_ffi_fn_clone_transactionv1(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transactionv1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONV1
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSACTIONV1
-void uniffi_iota_sdk_ffi_fn_free_transactionv1(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transactionv1(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONV1_FROM_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONV1_FROM_BASE64
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionv1_from_base64(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionv1_from_base64(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONV1_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSACTIONV1_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_transactionv1_new(void* kind, void* sender, RustBuffer gas_payment, RustBuffer expiration, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transactionv1_new(uint64_t kind, uint64_t sender, RustBuffer gas_payment, RustBuffer expiration, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_DIGEST
-void* uniffi_iota_sdk_ffi_fn_method_transactionv1_digest(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionv1_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_EXPIRATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_EXPIRATION
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_expiration(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_expiration(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_GAS_PAYMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_GAS_PAYMENT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_gas_payment(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_gas_payment(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_KIND
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_KIND
-void* uniffi_iota_sdk_ffi_fn_method_transactionv1_kind(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionv1_kind(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_SENDER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_SENDER
-void* uniffi_iota_sdk_ffi_fn_method_transactionv1_sender(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transactionv1_sender(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_SIGNING_DIGEST
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_SIGNING_DIGEST
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_signing_digest(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_signing_digest(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_SIGNING_DIGEST_HEX
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_SIGNING_DIGEST_HEX
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_signing_digest_hex(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_signing_digest_hex(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_TO_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_TO_BASE64
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_to_base64(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_to_base64(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transactionv1_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_transactionv1_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactionv1_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSACTIONV1_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_transactionv1_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transactionv1_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSFEROBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TRANSFEROBJECTS
-void* uniffi_iota_sdk_ffi_fn_clone_transferobjects(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_transferobjects(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSFEROBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TRANSFEROBJECTS
-void uniffi_iota_sdk_ffi_fn_free_transferobjects(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_transferobjects(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSFEROBJECTS_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TRANSFEROBJECTS_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_transferobjects_new(RustBuffer objects, void* address, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_transferobjects_new(RustBuffer objects, uint64_t address, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_method_transferobjects_address(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_transferobjects_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_OBJECTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_OBJECTS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transferobjects_objects(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transferobjects_objects(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_transferobjects_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_transferobjects_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_transferobjects_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transferobjects_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TRANSFEROBJECTS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_transferobjects_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_transferobjects_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TYPETAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_TYPETAG
-void* uniffi_iota_sdk_ffi_fn_clone_typetag(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_typetag(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TYPETAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_TYPETAG
-void uniffi_iota_sdk_ffi_fn_free_typetag(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_typetag(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_ADDRESS
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_address(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_address(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_BOOL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_BOOL
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_bool(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_bool(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_SIGNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_SIGNER
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_signer(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_signer(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_STRUCT
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_struct(void* struct_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_struct(uint64_t struct_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U128
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U128
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u128(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u128(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U16
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U16
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u16(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u16(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U256
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U256
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u256(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u256(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U32
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u32(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u32(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U64
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u64(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u64(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U8
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_U8
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u8(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_u8(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_VECTOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_TYPETAG_NEW_VECTOR
-void* uniffi_iota_sdk_ffi_fn_constructor_typetag_new_vector(void* type_tag, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_typetag_new_vector(uint64_t type_tag, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_STRUCT_TAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_STRUCT_TAG
-void* uniffi_iota_sdk_ffi_fn_method_typetag_as_struct_tag(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_typetag_as_struct_tag(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_STRUCT_TAG_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_STRUCT_TAG_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_as_struct_tag_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_as_struct_tag_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_VECTOR_TYPE_TAG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_VECTOR_TYPE_TAG
-void* uniffi_iota_sdk_ffi_fn_method_typetag_as_vector_type_tag(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_typetag_as_vector_type_tag(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_VECTOR_TYPE_TAG_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_AS_VECTOR_TYPE_TAG_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_as_vector_type_tag_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_as_vector_type_tag_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_ADDRESS
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_address(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_BOOL
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_BOOL
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_bool(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_bool(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_SIGNER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_SIGNER
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_signer(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_signer(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_STRUCT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_STRUCT
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_struct(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_struct(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U128
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U128
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u128(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u128(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U16
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U16
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u16(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u16(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U256
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U256
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u256(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u256(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U32
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U32
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u32(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u32(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U64
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u64(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u64(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U8
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_U8
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u8(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_u8(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_VECTOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_IS_VECTOR
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_vector(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_is_vector(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_TO_CANONICAL_STRING
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_TO_CANONICAL_STRING
-RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_to_canonical_string(void* ptr, int8_t with_prefix, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_to_canonical_string(uint64_t ptr, int8_t with_prefix, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_TYPETAG_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_typetag_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_UPGRADE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_UPGRADE
-void* uniffi_iota_sdk_ffi_fn_clone_upgrade(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_upgrade(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_UPGRADE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_UPGRADE
-void uniffi_iota_sdk_ffi_fn_free_upgrade(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_upgrade(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_upgrade_new(RustBuffer modules, RustBuffer dependencies, void* package, void* ticket, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_upgrade_new(RustBuffer modules, RustBuffer dependencies, uint64_t package, uint64_t ticket, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_DEPENDENCIES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_DEPENDENCIES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_upgrade_dependencies(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_upgrade_dependencies(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_MODULES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_MODULES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_upgrade_modules(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_upgrade_modules(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_PACKAGE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_PACKAGE
-void* uniffi_iota_sdk_ffi_fn_method_upgrade_package(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_upgrade_package(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_TICKET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_TICKET
-void* uniffi_iota_sdk_ffi_fn_method_upgrade_ticket(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_upgrade_ticket(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_upgrade_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_upgrade_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_upgrade_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_upgrade_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_upgrade_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_upgrade_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_UPGRADEPOLICY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_UPGRADEPOLICY
-void* uniffi_iota_sdk_ffi_fn_clone_upgradepolicy(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_upgradepolicy(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_UPGRADEPOLICY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_UPGRADEPOLICY
-void uniffi_iota_sdk_ffi_fn_free_upgradepolicy(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_upgradepolicy(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADEPOLICY_ADDITIVE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADEPOLICY_ADDITIVE
-void* uniffi_iota_sdk_ffi_fn_constructor_upgradepolicy_additive(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_upgradepolicy_additive(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADEPOLICY_COMPATIBLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADEPOLICY_COMPATIBLE
-void* uniffi_iota_sdk_ffi_fn_constructor_upgradepolicy_compatible(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_upgradepolicy_compatible(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADEPOLICY_DEP_ONLY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_UPGRADEPOLICY_DEP_ONLY
-void* uniffi_iota_sdk_ffi_fn_constructor_upgradepolicy_dep_only(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_upgradepolicy_dep_only(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_AS_U8
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_AS_U8
-uint8_t uniffi_iota_sdk_ffi_fn_method_upgradepolicy_as_u8(void* ptr, RustCallStatus *out_status
+uint8_t uniffi_iota_sdk_ffi_fn_method_upgradepolicy_as_u8(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_DISPLAY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_DISPLAY
-RustBuffer uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_display(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_display(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_UPGRADEPOLICY_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_upgradepolicy_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_USERSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_USERSIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_usersignature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_usersignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_USERSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_USERSIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_usersignature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_usersignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_FROM_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_FROM_BASE64
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_from_base64(RustBuffer base64, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_from_base64(RustBuffer base64, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_FROM_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_FROM_BYTES
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_from_bytes(RustBuffer bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_MOVE_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_MOVE_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_move_authenticator(void* authenticator, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_move_authenticator(uint64_t authenticator, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_MULTISIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_MULTISIG
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_multisig(void* signature, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_multisig(uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_PASSKEY_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_PASSKEY_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_passkey_authenticator(void* authenticator, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_passkey_authenticator(uint64_t authenticator, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_SIMPLE
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_simple(void* signature, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_simple(uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_ZKLOGIN_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATURE_NEW_ZKLOGIN_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_zklogin_authenticator(void* authenticator, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignature_new_zklogin_authenticator(uint64_t authenticator, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MOVE_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MOVE_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_method_usersignature_as_move_authenticator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_usersignature_as_move_authenticator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MOVE_AUTHENTICATOR_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MOVE_AUTHENTICATOR_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_move_authenticator_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_move_authenticator_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MULTISIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MULTISIG
-void* uniffi_iota_sdk_ffi_fn_method_usersignature_as_multisig(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_usersignature_as_multisig(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MULTISIG_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_MULTISIG_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_multisig_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_multisig_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_PASSKEY_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_PASSKEY_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_method_usersignature_as_passkey_authenticator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_usersignature_as_passkey_authenticator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_PASSKEY_AUTHENTICATOR_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_PASSKEY_AUTHENTICATOR_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_passkey_authenticator_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_passkey_authenticator_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_SIMPLE
-void* uniffi_iota_sdk_ffi_fn_method_usersignature_as_simple(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_usersignature_as_simple(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_SIMPLE_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_SIMPLE_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_simple_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_simple_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_ZKLOGIN_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_ZKLOGIN_AUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_method_usersignature_as_zklogin_authenticator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_usersignature_as_zklogin_authenticator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_ZKLOGIN_AUTHENTICATOR_OPT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_AS_ZKLOGIN_AUTHENTICATOR_OPT
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_zklogin_authenticator_opt(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_as_zklogin_authenticator_opt(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_MOVE_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_MOVE_AUTHENTICATOR
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_move_authenticator(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_move_authenticator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_MULTISIG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_MULTISIG
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_multisig(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_multisig(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_PASSKEY_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_PASSKEY_AUTHENTICATOR
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_passkey_authenticator(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_passkey_authenticator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_SIMPLE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_SIMPLE
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_simple(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_simple(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_ZKLOGIN_AUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_IS_ZKLOGIN_AUTHENTICATOR
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_zklogin_authenticator(void* ptr, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_is_zklogin_authenticator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_SCHEME
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_SCHEME
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_scheme(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_scheme(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_TO_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_TO_BASE64
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_to_base64(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_to_base64(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_TO_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_TO_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_to_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_to_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignature_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_usersignature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_USERSIGNATUREVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_USERSIGNATUREVERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_usersignatureverifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_usersignatureverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_USERSIGNATUREVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_USERSIGNATUREVERIFIER
-void uniffi_iota_sdk_ffi_fn_free_usersignatureverifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_usersignatureverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATUREVERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_USERSIGNATUREVERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_usersignatureverifier_new(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_usersignatureverifier_new(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_WITH_ZKLOGIN_VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_WITH_ZKLOGIN_VERIFIER
-void* uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_with_zklogin_verifier(void* ptr, void* zklogin_verifier, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_with_zklogin_verifier(uint64_t ptr, uint64_t zklogin_verifier, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_ZKLOGIN_VERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_ZKLOGIN_VERIFIER
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_zklogin_verifier(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_zklogin_verifier(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_USERSIGNATUREVERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_usersignatureverifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORAGGREGATEDSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORAGGREGATEDSIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_validatoraggregatedsignature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_validatoraggregatedsignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORAGGREGATEDSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORAGGREGATEDSIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_validatoraggregatedsignature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_validatoraggregatedsignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORAGGREGATEDSIGNATURE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORAGGREGATEDSIGNATURE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_validatoraggregatedsignature_new(uint64_t epoch, void* signature, RustBuffer bitmap_bytes, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_validatoraggregatedsignature_new(uint64_t epoch, uint64_t signature, RustBuffer bitmap_bytes, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_BITMAP_BYTES
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_BITMAP_BYTES
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_bitmap_bytes(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_bitmap_bytes(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_signature(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORAGGREGATEDSIGNATURE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatoraggregatedsignature_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORCOMMITTEESIGNATUREAGGREGATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORCOMMITTEESIGNATUREAGGREGATOR
-void* uniffi_iota_sdk_ffi_fn_clone_validatorcommitteesignatureaggregator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_validatorcommitteesignatureaggregator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORCOMMITTEESIGNATUREAGGREGATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORCOMMITTEESIGNATUREAGGREGATOR
-void uniffi_iota_sdk_ffi_fn_free_validatorcommitteesignatureaggregator(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_validatorcommitteesignatureaggregator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_NEW_CHECKPOINT_SUMMARY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_NEW_CHECKPOINT_SUMMARY
-void* uniffi_iota_sdk_ffi_fn_constructor_validatorcommitteesignatureaggregator_new_checkpoint_summary(RustBuffer committee, void* summary, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_validatorcommitteesignatureaggregator_new_checkpoint_summary(RustBuffer committee, uint64_t summary, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_ADD_SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_ADD_SIGNATURE
-void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_add_signature(void* ptr, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_add_signature(uint64_t ptr, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_COMMITTEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_COMMITTEE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_committee(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_committee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_FINISH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_FINISH
-void* uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_finish(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_finish(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREAGGREGATOR_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureaggregator_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORCOMMITTEESIGNATUREVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORCOMMITTEESIGNATUREVERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_validatorcommitteesignatureverifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_validatorcommitteesignatureverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORCOMMITTEESIGNATUREVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORCOMMITTEESIGNATUREVERIFIER
-void uniffi_iota_sdk_ffi_fn_free_validatorcommitteesignatureverifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_validatorcommitteesignatureverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORCOMMITTEESIGNATUREVERIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORCOMMITTEESIGNATUREVERIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_validatorcommitteesignatureverifier_new(RustBuffer committee, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_validatorcommitteesignatureverifier_new(RustBuffer committee, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_COMMITTEE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_COMMITTEE
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_committee(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_committee(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_verify(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_verify(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_VERIFY_AGGREGATED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_VERIFY_AGGREGATED
-void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_verify_aggregated(void* ptr, RustBuffer message, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_verify_aggregated(uint64_t ptr, RustBuffer message, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_VERIFY_CHECKPOINT_SUMMARY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_VERIFY_CHECKPOINT_SUMMARY
-void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_verify_checkpoint_summary(void* ptr, void* summary, void* signature, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_verify_checkpoint_summary(uint64_t ptr, uint64_t summary, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORCOMMITTEESIGNATUREVERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorcommitteesignatureverifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATOREXECUTIONTIMEOBSERVATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATOREXECUTIONTIMEOBSERVATION
-void* uniffi_iota_sdk_ffi_fn_clone_validatorexecutiontimeobservation(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_validatorexecutiontimeobservation(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATOREXECUTIONTIMEOBSERVATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATOREXECUTIONTIMEOBSERVATION
-void uniffi_iota_sdk_ffi_fn_free_validatorexecutiontimeobservation(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_validatorexecutiontimeobservation(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATOREXECUTIONTIMEOBSERVATION_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATOREXECUTIONTIMEOBSERVATION_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_validatorexecutiontimeobservation_new(void* validator, RustBuffer duration, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_validatorexecutiontimeobservation_new(uint64_t validator, RustBuffer duration, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_DURATION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_DURATION
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_duration(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_duration(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_VALIDATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_VALIDATOR
-void* uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_validator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_validator(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_HASH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATOREXECUTIONTIMEOBSERVATION_UNIFFI_TRAIT_HASH
-uint64_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_hash(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatorexecutiontimeobservation_uniffi_trait_hash(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VALIDATORSIGNATURE
-void* uniffi_iota_sdk_ffi_fn_clone_validatorsignature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_validatorsignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORSIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VALIDATORSIGNATURE
-void uniffi_iota_sdk_ffi_fn_free_validatorsignature(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_validatorsignature(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORSIGNATURE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VALIDATORSIGNATURE_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_validatorsignature_new(uint64_t epoch, void* public_key, void* signature, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_validatorsignature_new(uint64_t epoch, uint64_t public_key, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_PUBLIC_KEY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_PUBLIC_KEY
-void* uniffi_iota_sdk_ffi_fn_method_validatorsignature_public_key(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_public_key(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_method_validatorsignature_signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_signature(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorsignature_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_validatorsignature_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VALIDATORSIGNATURE_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_validatorsignature_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VERSIONASSIGNMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_VERSIONASSIGNMENT
-void* uniffi_iota_sdk_ffi_fn_clone_versionassignment(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_versionassignment(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VERSIONASSIGNMENT
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_VERSIONASSIGNMENT
-void uniffi_iota_sdk_ffi_fn_free_versionassignment(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_versionassignment(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VERSIONASSIGNMENT_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_VERSIONASSIGNMENT_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_versionassignment_new(void* object_id, uint64_t version, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_versionassignment_new(uint64_t object_id, uint64_t version, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_OBJECT_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_OBJECT_ID
-void* uniffi_iota_sdk_ffi_fn_method_versionassignment_object_id(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_versionassignment_object_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_VERSION
-uint64_t uniffi_iota_sdk_ffi_fn_method_versionassignment_version(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_versionassignment_version(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_versionassignment_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_versionassignment_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_versionassignment_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_versionassignment_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_VERSIONASSIGNMENT_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_versionassignment_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_versionassignment_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINAUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINAUTHENTICATOR
-void* uniffi_iota_sdk_ffi_fn_clone_zkloginauthenticator(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_zkloginauthenticator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINAUTHENTICATOR
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINAUTHENTICATOR
-void uniffi_iota_sdk_ffi_fn_free_zkloginauthenticator(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_zkloginauthenticator(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINAUTHENTICATOR_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINAUTHENTICATOR_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_zkloginauthenticator_new(void* inputs, uint64_t max_epoch, void* signature, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_zkloginauthenticator_new(uint64_t inputs, uint64_t max_epoch, uint64_t signature, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_INPUTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_INPUTS
-void* uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_inputs(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_inputs(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_MAX_EPOCH
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_MAX_EPOCH
-uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_max_epoch(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_max_epoch(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_SIGNATURE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_SIGNATURE
-void* uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_signature(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_signature(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINAUTHENTICATOR_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zkloginauthenticator_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGININPUTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGININPUTS
-void* uniffi_iota_sdk_ffi_fn_clone_zklogininputs(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_zklogininputs(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGININPUTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGININPUTS
-void uniffi_iota_sdk_ffi_fn_free_zklogininputs(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_zklogininputs(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGININPUTS_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGININPUTS_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_zklogininputs_new(void* proof_points, RustBuffer iss_base64_details, RustBuffer header_base64, void* address_seed, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_zklogininputs_new(uint64_t proof_points, RustBuffer iss_base64_details, RustBuffer header_base64, uint64_t address_seed, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_ADDRESS_SEED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_ADDRESS_SEED
-void* uniffi_iota_sdk_ffi_fn_method_zklogininputs_address_seed(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_address_seed(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_HEADER_BASE64
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_HEADER_BASE64
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_header_base64(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_header_base64(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_ISS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_ISS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_iss(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_iss(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_ISS_BASE64_DETAILS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_ISS_BASE64_DETAILS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_iss_base64_details(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_iss_base64_details(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_JWK_ID
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_JWK_ID
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_jwk_id(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_jwk_id(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_PROOF_POINTS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_PROOF_POINTS
-void* uniffi_iota_sdk_ffi_fn_method_zklogininputs_proof_points(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_proof_points(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_PUBLIC_IDENTIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_PUBLIC_IDENTIFIER
-void* uniffi_iota_sdk_ffi_fn_method_zklogininputs_public_identifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_public_identifier(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zklogininputs_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGININPUTS_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zklogininputs_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINPROOF
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINPROOF
-void* uniffi_iota_sdk_ffi_fn_clone_zkloginproof(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_zkloginproof(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINPROOF
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINPROOF
-void uniffi_iota_sdk_ffi_fn_free_zkloginproof(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_zkloginproof(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINPROOF_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINPROOF_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_zkloginproof_new(void* a, void* b, void* c, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_zkloginproof_new(uint64_t a, uint64_t b, uint64_t c, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_A
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_A
-void* uniffi_iota_sdk_ffi_fn_method_zkloginproof_a(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_a(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_B
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_B
-void* uniffi_iota_sdk_ffi_fn_method_zkloginproof_b(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_b(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_C
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_C
-void* uniffi_iota_sdk_ffi_fn_method_zkloginproof_c(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_c(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginproof_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginproof_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPROOF_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zkloginproof_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINPUBLICIDENTIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINPUBLICIDENTIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_zkloginpublicidentifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_zkloginpublicidentifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINPUBLICIDENTIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINPUBLICIDENTIFIER
-void uniffi_iota_sdk_ffi_fn_free_zkloginpublicidentifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_zkloginpublicidentifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINPUBLICIDENTIFIER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINPUBLICIDENTIFIER_NEW
-void* uniffi_iota_sdk_ffi_fn_constructor_zkloginpublicidentifier_new(RustBuffer iss, void* address_seed, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_zkloginpublicidentifier_new(RustBuffer iss, uint64_t address_seed, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_ADDRESS_SEED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_ADDRESS_SEED
-void* uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_address_seed(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_address_seed(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_DERIVE_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_DERIVE_ADDRESS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_derive_address(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_derive_address(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_DERIVE_ADDRESS_PADDED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_DERIVE_ADDRESS_PADDED
-void* uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_derive_address_padded(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_derive_address_padded(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_DERIVE_ADDRESS_UNPADDED
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_DERIVE_ADDRESS_UNPADDED
-void* uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_derive_address_unpadded(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_derive_address_unpadded(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_ISS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_ISS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_iss(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_iss(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_UNIFFI_TRAIT_EQ_EQ
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_UNIFFI_TRAIT_EQ_EQ
-int8_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_uniffi_trait_eq_eq(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_uniffi_trait_eq_eq(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_UNIFFI_TRAIT_EQ_NE
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINPUBLICIDENTIFIER_UNIFFI_TRAIT_EQ_NE
-int8_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_uniffi_trait_eq_ne(void* ptr, void* other, RustCallStatus *out_status
+int8_t uniffi_iota_sdk_ffi_fn_method_zkloginpublicidentifier_uniffi_trait_eq_ne(uint64_t ptr, uint64_t other, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CLONE_ZKLOGINVERIFIER
-void* uniffi_iota_sdk_ffi_fn_clone_zkloginverifier(void* ptr, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_clone_zkloginverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINVERIFIER
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FREE_ZKLOGINVERIFIER
-void uniffi_iota_sdk_ffi_fn_free_zkloginverifier(void* ptr, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_free_zkloginverifier(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINVERIFIER_NEW_DEV
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINVERIFIER_NEW_DEV
-void* uniffi_iota_sdk_ffi_fn_constructor_zkloginverifier_new_dev(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_zkloginverifier_new_dev(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINVERIFIER_NEW_MAINNET
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_CONSTRUCTOR_ZKLOGINVERIFIER_NEW_MAINNET
-void* uniffi_iota_sdk_ffi_fn_constructor_zkloginverifier_new_mainnet(RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_constructor_zkloginverifier_new_mainnet(RustCallStatus *out_status
     
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_JWKS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_JWKS
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginverifier_jwks(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginverifier_jwks(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_VERIFY
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_VERIFY
-void uniffi_iota_sdk_ffi_fn_method_zkloginverifier_verify(void* ptr, RustBuffer message, void* authenticator, RustCallStatus *out_status
+void uniffi_iota_sdk_ffi_fn_method_zkloginverifier_verify(uint64_t ptr, RustBuffer message, uint64_t authenticator, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_WITH_JWKS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_WITH_JWKS
-void* uniffi_iota_sdk_ffi_fn_method_zkloginverifier_with_jwks(void* ptr, RustBuffer jwks, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_method_zkloginverifier_with_jwks(uint64_t ptr, RustBuffer jwks, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_UNIFFI_TRAIT_DEBUG
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_METHOD_ZKLOGINVERIFIER_UNIFFI_TRAIT_DEBUG
-RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginverifier_uniffi_trait_debug(void* ptr, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_method_zkloginverifier_uniffi_trait_debug(uint64_t ptr, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ACTIVE_JWK_FROM_BCS
@@ -7651,42 +7644,42 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_active_jwk_to_json(RustBuffer data, RustC
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_address_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_address_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_address_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_address_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_address_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_address_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ADDRESS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_address_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_address_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_argument_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_argument_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_argument_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_argument_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_argument_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_argument_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ARGUMENT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_argument_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_argument_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_AUTHENTICATOR_STATE_EXPIRE_FROM_BCS
@@ -7741,62 +7734,62 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_base64_encode(RustBuffer input, RustCallS
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_PUBLIC_KEY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_public_key_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_bls12381_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_bls12381_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_bls12381_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_bls12381_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BLS12381_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_bls12381_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_bn254_field_element_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_bn254_field_element_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_bn254_field_element_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_bn254_field_element_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_bn254_field_element_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_bn254_field_element_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BN254_FIELD_ELEMENT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_bn254_field_element_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_bn254_field_element_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_BOOL_FROM_BCS
@@ -7821,62 +7814,62 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_bool_to_json(int8_t input, RustCallStatus
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CANCELLED_TRANSACTION_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_cancelled_transaction_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_change_epoch_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_change_epoch_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_change_epoch_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_change_epoch_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGE_EPOCH_V2_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_change_epoch_v2_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHANGED_OBJECT_FROM_BCS
@@ -7901,122 +7894,122 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_changed_object_to_json(RustBuffer data, R
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_COMMITMENT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_commitment_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_CONTENTS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_contents_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_SUMMARY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_summary_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CHECKPOINT_TRANSACTION_INFO_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_checkpoint_transaction_info_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_circom_g1_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_circom_g1_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_circom_g1_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_circom_g1_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g1_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g1_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G1_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g1_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g1_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_circom_g2_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_circom_g2_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_circom_g2_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_circom_g2_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g2_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g2_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CIRCOM_G2_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g2_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_circom_g2_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_ARGUMENT_ERROR_FROM_BCS
@@ -8041,122 +8034,122 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_command_argument_error_to_json(RustBuffer
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_command_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_command_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_command_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_command_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_command_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_command_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_COMMAND_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_command_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_command_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_COMMIT_PROLOGUE_V1_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_commit_prologue_v1_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_CONSENSUS_DETERMINED_VERSION_ASSIGNMENTS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_consensus_determined_version_assignments_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_digest_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_digest_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_digest_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_digest_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_digest_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_digest_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_DIGEST_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_digest_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_digest_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_PUBLIC_KEY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_public_key_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_ed25519_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_ed25519_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_ed25519_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_ed25519_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ED25519_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_ed25519_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_END_OF_EPOCH_DATA_FROM_BCS
@@ -8241,62 +8234,62 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_status_to_json(RustBuffer data,
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_execution_time_observation_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_execution_time_observation_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_execution_time_observation_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_execution_time_observation_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_KEY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_key_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATION_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observation_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_execution_time_observations_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_execution_time_observations_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_execution_time_observations_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_execution_time_observations_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observations_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observations_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_EXECUTION_TIME_OBSERVATIONS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observations_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_execution_time_observations_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GAS_COST_SUMMARY_FROM_BCS
@@ -8346,42 +8339,42 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_generate_mnemonic(RustBuffer word_count, 
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_genesis_object_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_genesis_object_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_genesis_object_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_genesis_object_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_object_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_object_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_OBJECT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_object_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_object_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_genesis_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_genesis_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_genesis_transaction_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_genesis_transaction_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_transaction_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_transaction_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_GENESIS_TRANSACTION_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_transaction_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_genesis_transaction_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_HEX_DECODE
@@ -8496,42 +8489,42 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_id_operation_to_json(RustBuffer data, Rus
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_identifier_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_identifier_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_identifier_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_identifier_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_identifier_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_identifier_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_IDENTIFIER_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_identifier_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_identifier_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_input_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_input_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_input_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_input_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_input_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_input_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_INPUT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_input_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_input_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_JWK_FROM_BCS
@@ -8576,62 +8569,62 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_jwk_to_json(RustBuffer data, RustCallStat
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_make_move_vector_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_make_move_vector_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_make_move_vector_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_make_move_vector_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_make_move_vector_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_make_move_vector_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MAKE_MOVE_VECTOR_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_make_move_vector_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_make_move_vector_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_merge_coins_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_merge_coins_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_merge_coins_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_merge_coins_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_merge_coins_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_merge_coins_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MERGE_COINS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_merge_coins_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_merge_coins_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_move_call_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_move_call_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_move_call_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_move_call_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_move_call_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_move_call_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_CALL_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_move_call_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_move_call_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_LOCATION_FROM_BCS
@@ -8656,22 +8649,22 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_move_location_to_json(RustBuffer data, Ru
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_move_package_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_move_package_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_move_package_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_move_package_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_move_package_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_move_package_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_PACKAGE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_move_package_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_move_package_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MOVE_STRUCT_FROM_BCS
@@ -8696,152 +8689,152 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_move_struct_to_json(RustBuffer data, Rust
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_AGGREGATED_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_aggregated_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_multisig_committee_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_committee_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_multisig_committee_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_committee_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_committee_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_committee_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_COMMITTEE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_committee_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_committee_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_multisig_member_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_member_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_multisig_member_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_member_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_PUBLIC_KEY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_public_key_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_MULTISIG_MEMBER_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_multisig_member_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_object_data_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_object_data_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_object_data_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_object_data_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_object_data_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_object_data_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_DATA_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_object_data_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_object_data_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_object_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_object_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_object_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_object_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_object_id_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_object_id_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_object_id_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_object_id_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_object_id_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_object_id_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_ID_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_object_id_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_object_id_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_IN_FROM_BCS
@@ -8906,32 +8899,32 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_object_reference_to_json(RustBuffer data,
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_object_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_object_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OBJECT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_object_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_object_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_owner_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_owner_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_owner_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_owner_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_owner_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_owner_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_OWNER_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_owner_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_owner_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PACKAGE_UPGRADE_ERROR_FROM_BCS
@@ -8956,62 +8949,62 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_package_upgrade_error_to_json(RustBuffer 
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PASSKEY_AUTHENTICATOR_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_passkey_authenticator_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_programmable_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_programmable_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_programmable_transaction_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_programmable_transaction_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_programmable_transaction_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_programmable_transaction_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PROGRAMMABLE_TRANSACTION_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_programmable_transaction_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_programmable_transaction_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_publish_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_publish_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_publish_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_publish_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_publish_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_publish_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_PUBLISH_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_publish_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_publish_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_RANDOMNESS_STATE_UPDATE_FROM_BCS
@@ -9036,82 +9029,82 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_randomness_state_update_to_json(RustBuffe
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_PUBLIC_KEY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_public_key_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256K1_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256k1_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_PUBLIC_KEY_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_public_key_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SECP256R1_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_secp256r1_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIGNED_TRANSACTION_FROM_BCS
@@ -9136,42 +9129,42 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_signed_transaction_to_json(RustBuffer dat
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_simple_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_simple_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_simple_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_simple_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_simple_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_simple_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SIMPLE_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_simple_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_simple_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_split_coins_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_split_coins_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_split_coins_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_split_coins_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_split_coins_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_split_coins_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SPLIT_COINS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_split_coins_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_split_coins_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRING_FROM_BCS
@@ -9196,62 +9189,62 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_string_to_json(RustBuffer input, RustCall
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_struct_tag_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_struct_tag_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_struct_tag_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_struct_tag_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_struct_tag_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_struct_tag_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_STRUCT_TAG_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_struct_tag_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_struct_tag_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_system_package_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_system_package_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_system_package_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_system_package_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_system_package_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_system_package_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_SYSTEM_PACKAGE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_system_package_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_system_package_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_transaction_effects_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_effects_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_transaction_effects_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_effects_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_effects_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_effects_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_effects_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_effects_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EFFECTS_V1_FROM_BCS
@@ -9276,22 +9269,22 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_effects_v1_to_json(RustBuffer
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_transaction_events_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_events_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_transaction_events_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_events_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_events_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_events_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EVENTS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_events_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_events_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_EXPIRATION_FROM_BCS
@@ -9316,82 +9309,82 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_expiration_to_json(RustBuffer
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_transaction_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_transaction_kind_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_kind_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_transaction_kind_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_kind_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_kind_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_kind_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_KIND_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_kind_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_kind_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_transaction_v1_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_v1_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_transaction_v1_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transaction_v1_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_v1_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_v1_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSACTION_V1_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_v1_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transaction_v1_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_transfer_objects_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transfer_objects_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_transfer_objects_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_transfer_objects_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transfer_objects_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transfer_objects_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TRANSFER_OBJECTS_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_transfer_objects_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_transfer_objects_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_ARGUMENT_ERROR_FROM_BCS
@@ -9436,22 +9429,22 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_type_origin_to_json(RustBuffer data, Rust
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_type_tag_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_type_tag_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_type_tag_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_type_tag_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_type_tag_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_type_tag_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_TYPE_TAG_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_type_tag_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_type_tag_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_U16_FROM_BCS
@@ -9576,12 +9569,12 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_unchanged_shared_object_to_json(RustBuffe
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_upgrade_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_upgrade_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_upgrade_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_upgrade_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_INFO_FROM_BCS
@@ -9606,52 +9599,52 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_upgrade_info_to_json(RustBuffer data, Rus
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_upgrade_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_upgrade_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_UPGRADE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_upgrade_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_upgrade_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_user_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_user_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_user_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_user_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_user_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_user_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_USER_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_user_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_user_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_AGGREGATED_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_aggregated_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_COMMITTEE_FROM_BCS
@@ -9696,82 +9689,82 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_committee_to_json(RustBuffer da
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_EXECUTION_TIME_OBSERVATION_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_execution_time_observation_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_validator_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_validator_signature_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_validator_signature_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_validator_signature_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_signature_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_signature_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VALIDATOR_SIGNATURE_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_signature_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_validator_signature_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_version_assignment_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_version_assignment_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_version_assignment_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_version_assignment_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_version_assignment_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_version_assignment_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_VERSION_ASSIGNMENT_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_version_assignment_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_version_assignment_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_AUTHENTICATOR_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_authenticator_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_CLAIM_FROM_BCS
@@ -9796,42 +9789,42 @@ RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_claim_to_json(RustBuffer data, R
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_zk_login_proof_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_zk_login_proof_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_zk_login_proof_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_zk_login_proof_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_proof_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_proof_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PROOF_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_proof_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_proof_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_FROM_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_FROM_BCS
-void* uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_from_bcs(RustBuffer bcs, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_from_bcs(RustBuffer bcs, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_FROM_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_FROM_JSON
-void* uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_from_json(RustBuffer json, RustCallStatus *out_status
+uint64_t uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_from_json(RustBuffer json, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_TO_BCS
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_TO_BCS
-RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_to_bcs(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_to_bcs(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_TO_JSON
 #define UNIFFI_FFIDEF_UNIFFI_IOTA_SDK_FFI_FN_FUNC_ZK_LOGIN_PUBLIC_IDENTIFIER_TO_JSON
-RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_to_json(void* data, RustCallStatus *out_status
+RustBuffer uniffi_iota_sdk_ffi_fn_func_zk_login_public_identifier_to_json(uint64_t data, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUSTBUFFER_ALLOC
@@ -10052,26 +10045,6 @@ void ffi_iota_sdk_ffi_rust_future_free_f64(uint64_t handle
 #ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_COMPLETE_F64
 #define UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_COMPLETE_F64
 double ffi_iota_sdk_ffi_rust_future_complete_f64(uint64_t handle, RustCallStatus *out_status
-);
-#endif
-#ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_POLL_POINTER
-#define UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_POLL_POINTER
-void ffi_iota_sdk_ffi_rust_future_poll_pointer(uint64_t handle, UniffiRustFutureContinuationCallback callback, uint64_t callback_data
-);
-#endif
-#ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_CANCEL_POINTER
-#define UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_CANCEL_POINTER
-void ffi_iota_sdk_ffi_rust_future_cancel_pointer(uint64_t handle
-);
-#endif
-#ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_FREE_POINTER
-#define UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_FREE_POINTER
-void ffi_iota_sdk_ffi_rust_future_free_pointer(uint64_t handle
-);
-#endif
-#ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_COMPLETE_POINTER
-#define UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_COMPLETE_POINTER
-void* ffi_iota_sdk_ffi_rust_future_complete_pointer(uint64_t handle, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_IOTA_SDK_FFI_RUST_FUTURE_POLL_RUST_BUFFER
@@ -18299,8 +18272,9 @@ uint32_t ffi_iota_sdk_ffi_uniffi_contract_version(void
 );
 #endif
 
- void iota_sdk_ffi_cgo_dispatchCallbackInterfaceTransactionSignerFnMethod0(uint64_t uniffi_handle, void* transaction, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFuture* uniffi_out_return);
+ void iota_sdk_ffi_cgo_dispatchCallbackInterfaceTransactionSignerFnMethod0(uint64_t uniffi_handle, uint64_t transaction, UniffiForeignFutureCompleteRustBuffer uniffi_future_callback, uint64_t uniffi_callback_data, UniffiForeignFutureDroppedCallbackStruct* uniffi_out_dropped_callback);
  void iota_sdk_ffi_cgo_dispatchCallbackInterfaceTransactionSignerFnFree(uint64_t handle);
+uint64_t iota_sdk_ffi_cgo_dispatchCallbackInterfaceTransactionSignerFnClone(uint64_t handle);
 
 void iota_sdk_uniffiFutureContinuationCallback(uint64_t, int8_t);
 void iota_sdk_uniffiFreeGorutine(uint64_t);
