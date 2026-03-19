@@ -5,11 +5,11 @@
 mod v1;
 
 pub use v1::{
-    ChangedObject, IdOperation, ObjectIn, ObjectOut, TransactionEffectsV1, UnchangedSharedKind,
+    ChangedObject, ObjectIn, ObjectOut, TransactionEffectsV1, UnchangedSharedKind,
     UnchangedSharedObject,
 };
 
-use crate::execution_status::ExecutionStatus;
+use crate::{Digest, ObjectId, ObjectReference, Version};
 
 /// The output or effects of executing a transaction
 ///
@@ -46,26 +46,11 @@ impl TransactionEffects {
         let Self::V1(effects) = self;
         *effects
     }
+}
 
-    /// Return the status of the transaction.
-    pub fn status(&self) -> &ExecutionStatus {
-        match self {
-            TransactionEffects::V1(e) => e.status(),
-        }
-    }
-
-    /// Return the epoch in which this transaction was executed.
-    pub fn epoch(&self) -> u64 {
-        match self {
-            TransactionEffects::V1(e) => e.epoch(),
-        }
-    }
-
-    /// Return the gas cost summary of the transaction.
-    pub fn gas_summary(&self) -> &crate::gas::GasCostSummary {
-        match self {
-            TransactionEffects::V1(e) => e.gas_summary(),
-        }
+impl Default for TransactionEffects {
+    fn default() -> Self {
+        Self::V1(Box::default())
     }
 }
 
@@ -161,4 +146,87 @@ mod serialization {
             }
         }
     }
+}
+
+/// Description of a shared object that was used as input to a transaction
+///
+/// Captures how each shared object was accessed during execution: whether it
+/// was mutated, read-only, deleted after mutable or read-only access, or
+/// cancelled.
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub enum InputSharedObject {
+    Mutate(ObjectReference),
+    ReadOnly(ObjectReference),
+    ReadDeleted(ObjectId, Version),
+    MutateDeleted(ObjectId, Version),
+    Cancelled(ObjectId, Version),
+}
+
+impl InputSharedObject {
+    pub fn id_and_version(&self) -> (ObjectId, Version) {
+        let (object_id, version, ..) = self.object_ref().into_parts();
+        (object_id, version)
+    }
+
+    pub fn object_ref(&self) -> ObjectReference {
+        match self {
+            InputSharedObject::Mutate(oref) | InputSharedObject::ReadOnly(oref) => *oref,
+            InputSharedObject::ReadDeleted(id, version)
+            | InputSharedObject::MutateDeleted(id, version) => {
+                ObjectReference::new(*id, *version, Digest::OBJECT_DELETED)
+            }
+            InputSharedObject::Cancelled(id, version) => {
+                ObjectReference::new(*id, *version, Digest::OBJECT_CANCELLED)
+            }
+        }
+    }
+}
+
+/// Defines what happened to an ObjectId during execution
+///
+/// # BCS
+///
+/// The BCS serialized form for this type is defined by the following ABNF:
+///
+/// ```text
+/// id-operation =  id-operation-none
+///              =/ id-operation-created
+///              =/ id-operation-deleted
+///
+/// id-operation-none       = %x00
+/// id-operation-created    = %x01
+/// id-operation-deleted    = %x02
+/// ```
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(rename_all = "lowercase")
+)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "proptest", derive(test_strategy::Arbitrary))]
+#[non_exhaustive]
+pub enum IdOperation {
+    None,
+    Created,
+    Deleted,
+}
+
+impl IdOperation {
+    crate::def_is!(None, Created, Deleted);
+}
+
+/// Effect on an individual object, keyed by its [`ObjectId`]
+///
+/// Describes the input and output state of a single object that was read or
+/// modified during transaction execution, along with the [`IdOperation`] that
+/// was applied to it.
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+pub struct ObjectChange {
+    pub id: ObjectId,
+    pub input_version: Option<Version>,
+    pub input_digest: Option<Digest>,
+    pub output_version: Option<Version>,
+    pub output_digest: Option<Digest>,
+    pub id_operation: IdOperation,
 }

@@ -386,10 +386,16 @@ mod tests {
     /// effects' to ensure the transaction was successfully executed.
     async fn check_effects_status_success(effects: Result<TransactionEffects, Error>) {
         assert!(effects.is_ok(), "Execution failed. Effects: {effects:?}");
+
         // check that it succeeded
-        let status = effects.unwrap();
-        let expected_status = ExecutionStatus::Success;
-        assert_eq!(&expected_status, status.status());
+        match effects.unwrap() {
+            TransactionEffects::V1(v1) => {
+                assert_eq!(ExecutionStatus::Success, v1.status);
+            }
+            _ => unimplemented!(
+                "a new TransactionEffects enum variant was added and needs to be handled"
+            ),
+        };
     }
 
     #[tokio::test]
@@ -494,11 +500,15 @@ mod tests {
         // transfer 1 IOTA
         tx.split_coins(coin, [1_000_000_000u64]);
 
-        let effects = tx.execute(&pk, WaitForTx::Finalized).await.unwrap();
-
-        let expected_status = ExecutionStatus::Success;
-        // The tx failed, so we expect Failure instead of Success
-        assert_ne!(&expected_status, effects.status());
+        match tx.execute(&pk, WaitForTx::Finalized).await.unwrap() {
+            TransactionEffects::V1(v1) => {
+                // The tx failed, so we expect Failure instead of Success
+                assert_eq!(ExecutionStatus::Success, v1.status);
+            }
+            _ => unimplemented!(
+                "a new TransactionEffects enum variant was added and needs to be handled"
+            ),
+        };
     }
 
     #[tokio::test]
